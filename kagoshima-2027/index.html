@@ -154,7 +154,7 @@ h3.inbox::before{display:none}
 .toc-h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .toc-h b{font-size:.9em;font-weight:800;color:var(--goldl);letter-spacing:.14em}
 .toc-h::after{content:'';flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(197,155,66,.65),rgba(197,155,66,0))}
-.toc-g{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.toc-g{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .toc-i{
   position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
   min-height:44px;padding:3px 18px 3px 10px;border-radius:12px;text-align:left;
@@ -398,6 +398,53 @@ figure.art svg{display:block;width:100%;height:auto}
 .kx-tip .kx-ico{background:#FFFFFF;border-color:var(--amberline)}
 .kx-tip .kx-t{color:var(--amberink)}
 
+/* ── 14장: 짐 싸기 · 반입 규정 ── */
+.ppt{margin-bottom:10px;background:#FFF8E4;border:2.5px solid var(--gold);border-radius:16px;padding:11px 14px;box-shadow:0 1px 0 rgba(27,40,34,.05)}
+.ppt-h{display:flex;align-items:center;gap:8px;font-size:1.16em;font-weight:800;color:#6B4E12;line-height:1.3;letter-spacing:-.03em}
+.ppt-h .em{font-size:1.12em;line-height:1}
+.ppt-l{margin-top:3px;font-size:1.08em;font-weight:800;color:var(--navy);line-height:1.42;letter-spacing:-.02em}
+.ppt-l b{font-weight:800;color:#9A2F22}
+.leg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.leg-i{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:12px;padding:7px 4px;line-height:1.28}
+.leg-i b{font-size:.94em;font-weight:800;letter-spacing:-.02em}
+.leg-i span{font-size:.74em;font-weight:700;opacity:.95}
+.leg-i.ok{background:#1F6B4A;color:#FFFFFF}
+.leg-i.bag{background:#C59B42;color:#123A2E}
+.leg-i.no{background:#A93226;color:#FFF7F2}
+.lug{background:#FFFFFF;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:9px}
+.lug-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:1.08em;font-weight:800;color:var(--navy);line-height:1.32;letter-spacing:-.025em}
+.lug-h .em{font-size:1.05em;line-height:1}
+.lug-h .tag{font-size:.72em;line-height:1.5}
+.lug-s{font-size:.86em;font-weight:700;color:var(--mut);line-height:1.4;margin-top:2px}
+.lr{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding-top:7px;margin-top:7px;border-top:1px dashed var(--line)}
+.lr-t{flex:1 1 auto;min-width:0}
+.lr-t .k{display:block;font-size:1.03em;font-weight:800;color:var(--navy);line-height:1.32;letter-spacing:-.02em}
+.lr-t .v{display:block;font-size:.93em;font-weight:600;color:#2B3A33;line-height:1.42;margin-top:1px}
+.lr-t .v b{font-weight:800;color:var(--navy)}
+.lr-t .v em{font-style:normal;font-weight:700;color:var(--mut)}
+.lr-t .v .x{font-weight:800;color:#9A2F22}
+.bd{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-size:.86em;font-weight:800;line-height:1.22;padding:5px 10px;border-radius:10px;white-space:nowrap;letter-spacing:-.02em;margin-top:1px}
+.bd-ok{background:#1F6B4A;color:#FFFFFF}
+.bd-bag{background:#C59B42;color:#123A2E}
+.bd-no{background:#A93226;color:#FFF7F2}
+.bd-x{background:var(--navy);color:#F2DFAE}
+.wh{margin-top:8px;border-radius:13px;padding:9px 11px;background:var(--cream2);border:1.5px solid var(--line)}
+.wh-h{font-size:.98em;font-weight:800;color:var(--navy);line-height:1.42}
+.wh-h mark{background:#F3DFA6;color:var(--navy);padding:0 4px;border-radius:5px;font-weight:800}
+.wh-h em{font-style:normal;font-size:.86em;color:var(--mut);font-weight:700;white-space:nowrap}
+.wh-r{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:11px;padding:7px 10px;margin-top:6px}
+.wh-r.ok{background:#E7F2EB;border:1.5px solid #9CC4AC}
+.wh-r.no{background:#FBEAE7;border:1.5px solid #E0A79F}
+.wh-c{flex:1 1 auto;min-width:0}
+.wh-c b{display:block;font-size:1.02em;font-weight:800;color:var(--navy);line-height:1.3;letter-spacing:-.02em}
+.wh-c span{display:block;font-size:.88em;font-weight:800;color:#24583F;line-height:1.38;margin-top:1px}
+.wh-c span b{display:inline;font-size:1em;color:#1F6B4A}
+.wh-r.no .wh-c b{color:#7A241B}
+.wh-r.no .wh-c span{color:#8F2A1F}
+.wh-v{flex:0 0 auto;font-size:1.02em;font-weight:800;line-height:1.25;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.wh-r.ok .wh-v{background:#1F6B4A;color:#FFFFFF}
+.wh-r.no .wh-v{background:#A93226;color:#FFF7F2}
+
 /* ── PC 넓은 화면: 폰처럼 가운데 정렬 ── */
 @media (min-width:600px){
   .app{box-shadow:0 0 60px rgba(0,0,0,.45)}
@@ -475,14 +522,14 @@ html.pdf .toc-i{padding-right:10px}
 
   <header class="top">
     <span class="sec" id="secLabel">표지</span>
-    <span class="count" aria-live="polite"><b id="curNo">01</b><i>/ 14</i></span>
+    <span class="count" aria-live="polite"><b id="curNo">01</b><i>/ 15</i></span>
     <div class="fs" role="group" aria-label="글자 크기 조절">
       <button id="fsNorm" type="button" aria-pressed="true" aria-label="기본 글자 크기">가</button>
       <button id="fsPlus" type="button" aria-pressed="false" aria-label="글자 더 크게">가+</button>
     </div>
   </header>
 
-  <main class="deck" id="deck" aria-label="가고시마 4일 일정 카드 14장 — 좌우로 넘겨 보세요">
+  <main class="deck" id="deck" aria-label="가고시마 4일 일정 카드 15장 — 좌우로 넘겨 보세요">
 
     <!-- ══════════ 01 표지 ══════════ -->
     <article class="card cover" id="c1">
@@ -513,13 +560,14 @@ html.pdf .toc-i{padding-right:10px}
             <button class="toc-i" type="button" data-page="9"><b>10–11</b><span>미조베 CC</span></button>
             <button class="toc-i" type="button" data-page="11"><b>12</b><span>비용 · 환전</span></button>
             <button class="toc-i" type="button" data-page="12"><b>13</b><span>체크리스트 · 날씨 준비물</span></button>
-            <button class="toc-i wide" type="button" data-page="13"><b>14</b><span>가고시마 한눈에 알기</span></button>
+            <button class="toc-i" type="button" data-page="13"><b>14</b><span>짐 싸기 · 반입 규정</span></button>
+            <button class="toc-i" type="button" data-page="14"><b>15</b><span>가고시마 한눈에 알기</span></button>
           </div>
         </nav>
 
         <div class="cv-foot">
           <p>현지 사정 및 예약 회신에 따라 일부 시각·식당이 바뀔 수 있습니다.</p>
-          <div class="cv-pg">01 / 14</div>
+          <div class="cv-pg">01 / 15</div>
         </div>
       </div>
     </article>
@@ -580,7 +628,7 @@ html.pdf .toc-i{padding-right:10px}
           <div class="day-f">19:10 인천 T2 도착</div>
         </section>
 
-        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>02 / 14</b></div>
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>02 / 15</b></div>
       </div>
     </article>
 
@@ -664,7 +712,7 @@ html.pdf .toc-i{padding-right:10px}
           <div class="inset"><b>첫날 저녁은</b> 도착 상황에 맞춰 → 다음 장에서 선택</div>
         </div>
 
-        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>03 / 14</b></div>
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>03 / 15</b></div>
       </div>
     </article>
 
@@ -715,7 +763,7 @@ html.pdf .toc-i{padding-right:10px}
 
         <div class="note"><b>모든 예약은 확정 전입니다.</b> 쉐라톤 컨시어지에 8인 사전 확인을 요청해 두었고 회신을 기다리는 중입니다. 회신 전까지는 <b>1순위 이치니산 → 대체 미시마축산</b> 순으로 보고 계시면 됩니다.</div>
 
-        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>04 / 14</b></div>
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>04 / 15</b></div>
       </div>
     </article>
 
@@ -756,7 +804,7 @@ html.pdf .toc-i{padding-right:10px}
           <div class="inset mut">다음 장 — 5층 천연 온천 · 조식 뷔페 · 다이닝 5곳 · 무료 셔틀</div>
         </div>
 
-        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>05 / 14</b></div>
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>05 / 15</b></div>
       </div>
     </article>
 
@@ -803,7 +851,7 @@ html.pdf .toc-i{padding-right:10px}
 
         <div class="note"><b>생활 팁</b> — 피트니스 무료 · 호텔 안에는 <b>편의점·매점이 없습니다.</b> 간식·생수·안주는 중앙역이나 근처에서 미리 구매해 두세요.</div>
 
-        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>06 / 14</b></div>
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>06 / 15</b></div>
       </div>
     </article>
 
@@ -852,7 +900,7 @@ html.pdf .toc-i{padding-right:10px}
 
         <div class="note">두 플랜 모두 <b>일반열차 이용 시 사전 예약 불필요.</b> 당일 아침 날씨와 사쿠라지마 시야를 보고 결정하세요. <b>1/10 식사·교통·입장은 현지 각출</b>입니다.</div>
 
-        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>07 / 14</b></div>
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>07 / 15</b></div>
       </div>
     </article>
 
@@ -982,7 +1030,7 @@ html.pdf .toc-i{padding-right:10px}
 
         <div class="note"><b>꼭 기억</b> — 클럽 조식은 08:00~라 이용 불가. <b>호텔 조식(06:30~) 후 06:50 출발.</b> 캐디 동반 여부 · 하프 휴식 방식은 확인 중입니다.</div>
 
-        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>08 / 14</b></div>
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>08 / 15</b></div>
       </div>
     </article>
 
@@ -1043,7 +1091,7 @@ html.pdf .toc-i{padding-right:10px}
 
         <div class="note"><b>저녁 예약은 확인 중</b>입니다. 8인 개인실 사전 확인을 요청해 두었고, 회신 전까지는 콘치키쇼를 1순위로 보고 계시면 됩니다.</div>
 
-        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>09 / 14</b></div>
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>09 / 15</b></div>
       </div>
     </article>
 
@@ -1190,7 +1238,7 @@ html.pdf .toc-i{padding-right:10px}
 
         <div class="note"><b>꼭 기억</b> — <b>08:40까지 접수</b>(예약 시간 30분 전). 스루플레이 가능 여부와 2조 종료 시각은 확인 중이며, 진행이 길어질 수 있으니 후반 홀 시간 관리를 부탁드립니다.</div>
 
-        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>10 / 14</b></div>
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>10 / 15</b></div>
       </div>
     </article>
 
@@ -1250,7 +1298,7 @@ html.pdf .toc-i{padding-right:10px}
 
         <div class="note"><b>스루플레이 확인 중</b> — 원칙은 9홀 후 점심 휴식입니다. 스루가 가능하면 13:30~14:00 종료 후 늦은 점심이나 공항 식사로 이어가고, 그렇지 않으면 점심 후 15:00 픽업에 맞춥니다. 공항 체크인 시간은 충분합니다.</div>
 
-        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>11 / 14</b></div>
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>11 / 15</b></div>
       </div>
     </article>
 
@@ -1352,7 +1400,7 @@ html.pdf .toc-i{padding-right:10px}
 
         <div class="mini" style="margin-top:10px"><b>여행자 보험</b>: 1월 4일(월)~5일(화) 가입 예정 <b style="white-space:nowrap">(별도 안내 예정)</b></div>
 
-        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>12 / 14</b></div>
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>12 / 15</b></div>
       </div>
     </article>
 
@@ -1363,6 +1411,11 @@ html.pdf .toc-i{padding-right:10px}
           <div class="eb">BEFORE YOU GO · 처음 방문 체크리스트</div>
           <h2>복장 · 방한 · 수하물 · 날씨 준비물</h2>
         </header>
+
+        <div class="ppt">
+          <div class="ppt-h"><span class="em" aria-hidden="true">🛂</span>여권 확인 필수</div>
+          <div class="ppt-l"><b>구여권(만료·이전 여권) 가져오지 않기</b> · 최신 유효 여권 확인하기</div>
+        </div>
 
         <div class="chk">
           <h4><span class="no">1</span>클럽하우스 복장 <em>(10~5월)</em></h4>
@@ -1431,12 +1484,126 @@ html.pdf .toc-i{padding-right:10px}
           </a>
         </div>
 
-        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>13 / 14</b></div>
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>13 / 15</b></div>
       </div>
     </article>
 
-    <!-- ══════════ 14 가고시마 한눈에 알기 ══════════ -->
+    <!-- ══════════ 14 짐 싸기 · 반입 규정 ══════════ -->
     <article class="card" id="c14">
+      <div class="cin">
+        <header class="ch">
+          <div class="eb">LUGGAGE · 짐 싸기 · 반입 규정 필수 체크</div>
+          <h2>기내 · 위탁 반입 규정 한눈에</h2>
+        </header>
+
+        <div class="ppt">
+          <div class="ppt-h"><span class="em" aria-hidden="true">🛂</span>여권 확인 필수</div>
+          <div class="ppt-l"><b>구여권(만료·이전 여권) 가져오지 않기</b> · 최신 유효 여권 확인하기</div>
+        </div>
+
+        <div class="leg" aria-label="3색 배지 안내">
+          <div class="leg-i ok"><b>기내 OK</b><span>핸드캐리</span></div>
+          <div class="leg-i bag"><b>부치는 가방만</b><span>위탁 수하물</span></div>
+          <div class="leg-i no"><b>반입 불가</b><span>기내·위탁 모두</span></div>
+        </div>
+
+        <div class="lug">
+          <div class="lug-h"><span class="em" aria-hidden="true">💧</span>액체류 · 크림 · 젤류</div>
+          <div class="lug-s">화장품 · 선크림 · 치약 · 고추장 · 술 등</div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">100ml 초과</span><span class="v">무조건 <b>부치는 가방(위탁 수하물)</b>에 넣기</span></div>
+            <span class="bd bd-bag">부치는 가방만</span>
+          </div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">100ml 이하</span><span class="v">개당 100ml 이하 용기 → <b>기내 1L 투명 지퍼백 1개</b> 안에만</span></div>
+            <span class="bd bd-ok">기내 OK</span>
+          </div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">면세점 구매 액체류</span><span class="v">보안봉투 <b>개봉 금지</b></span></div>
+            <span class="bd bd-ok">기내 OK</span>
+          </div>
+        </div>
+
+        <div class="lug">
+          <div class="lug-h"><span class="em" aria-hidden="true">🔋</span>보조배터리 <span class="tag">2027.1.1부터 기준 강화</span></div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">부치는 가방(위탁)</span><span class="v"><span class="x">절대 금지!</span> → 무조건 <b>핸드캐리(기내)</b></span></div>
+            <span class="bd bd-no">반입 불가</span>
+          </div>
+          <div class="wh">
+            <div class="wh-h">100Wh는 <mark>합산이 아니라 배터리 개당 기준</mark> <em>(일반 3.7V 기준)</em></div>
+            <div class="wh-r ok">
+              <div class="wh-c"><b>1만mAh(37Wh) · 2만mAh(74Wh)</b><span>2만 + 2만 <b>2개까지 가능!</b></span></div>
+              <span class="wh-v">OK</span>
+            </div>
+            <div class="wh-r no">
+              <div class="wh-c"><b>3만mAh(111Wh)</b><span>1개도 금지!</span></div>
+              <span class="wh-v">불가</span>
+            </div>
+          </div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">100Wh 이하 1인당 최대 2개</span><span class="v"><b>100Wh 초과 반입 금지</b> · 항공사 승인 예외 폐지</span></div>
+            <span class="bd bd-ok">기내 OK</span>
+          </div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">합선 방지 필수</span><span class="v">단자에 <b>절연테이프</b> 부착 또는 <b>1개당 지퍼백·개별 파우치</b>에 1개씩</span></div>
+          </div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">기내 충전·사용 전면 금지</span><span class="v">휴대폰 충전 · 좌석 콘센트 연결 <span class="x">모두 금지</span></span></div>
+          </div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">머리 위 선반 보관 금지</span><span class="v">몸에 소지하거나 <b>앞좌석 주머니 · 하단</b>에 보관</span></div>
+          </div>
+        </div>
+
+        <div class="lug">
+          <div class="lug-h"><span class="em" aria-hidden="true">🔥</span>라이터 · 전자담배</div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">부치는 가방(위탁)</span><span class="v"><span class="x">금지!</span></span></div>
+            <span class="bd bd-no">반입 불가</span>
+          </div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">기내</span><span class="v"><b>1인당 1개만</b> 몸에 직접 소지 · 선반 보관 금지</span></div>
+            <span class="bd bd-ok">기내 OK</span>
+          </div>
+        </div>
+
+        <div class="lug">
+          <div class="lug-h"><span class="em" aria-hidden="true">💇</span>무선 고데기 · 다이슨</div>
+          <div class="lug-s">배터리 내장 발열기기</div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">일체형 무선 고데기 · 무선 다리미</span><span class="v">배터리 분리 불가 → 기내·위탁 <span class="x">모두 불가!</span> (버튼식 비행기 모드도 불가)</span></div>
+            <span class="bd bd-no">반입 불가</span>
+          </div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">다이슨 에어랩 · 에어스트레이트</span><span class="v">유선 → 기내·위탁 가능 <em>(220V라 일본 100V에서는 작동 안 될 수 있음)</em></span></div>
+            <span class="bd bd-ok">기내·위탁 OK</span>
+          </div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">다이슨 코랄</span><span class="v">무선 → 일본 노선 반입 제한 이슈 → <b>숙소 드라이기·유선 제품 이용 권장</b></span></div>
+            <span class="bd bd-x">미지참 추천</span>
+          </div>
+        </div>
+
+        <div class="lug">
+          <div class="lug-h"><span class="em" aria-hidden="true">⛳</span>골프 · 전자기기 추가 체크</div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">거리측정기(리튬 배터리) · 전동 칫솔 · 면도기 · 노트북</span><span class="v"><b>핸드캐리(기내) 권장</b> — 골프백·위탁 캐리어 불가</span></div>
+            <span class="bd bd-ok">기내 OK</span>
+          </div>
+          <div class="lr">
+            <div class="lr-t"><span class="k">핫팩 · 파스 등</span><span class="v"><b>100ml 이하</b> 액체·젤 포함 여부 체크</span></div>
+          </div>
+        </div>
+
+        <div class="fine" style="margin:2px 2px 0">기준 · 2027년 1월 1일 시행 대한항공 · 국제항공운송협회(IATA) 기준</div>
+
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>14 / 15</b></div>
+      </div>
+    </article>
+
+    <!-- ══════════ 15 가고시마 한눈에 알기 ══════════ -->
+    <article class="card" id="c15">
       <div class="cin">
         <header class="ch">
           <div class="eb">KAGOSHIMA · 가고시마 한눈에 알기</div>
@@ -1539,7 +1706,7 @@ html.pdf .toc-i{padding-right:10px}
           </div>
         </div>
 
-        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>14 / 14</b></div>
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>15 / 15</b></div>
       </div>
     </article>
 
@@ -1569,13 +1736,13 @@ html.pdf .toc-i{padding-right:10px}
 <script>
 (function(){
   'use strict';
-  var N = 14;
+  var N = 15;
   var PDF = /[?&]pdf=1/.test(location.search);
 
   var SECLABEL = [
     '표지', '전체 일정', 'Day 1 · 출발', 'Day 1 · 저녁', '호텔 ①', '호텔 ②',
     'Day 2 · 자유', 'Day 3 · 난고쿠', 'Day 3 · 저녁', 'Day 4 · 미조베', 'Day 4 · 귀국',
-    '비용', '체크리스트', '가고시마 한눈에'
+    '비용', '체크리스트', '짐싸기·반입규정', '가고시마 한눈에'
   ];
 
   var SECTIONS = [
@@ -1588,7 +1755,8 @@ html.pdf .toc-i{padding-right:10px}
     {label:'미조베', page:9},
     {label:'비용', page:11},
     {label:'체크', page:12},
-    {label:'가고시마', page:13}
+    {label:'짐싸기', page:13},
+    {label:'가고시마', page:14}
   ];
 
   function pad(n){ return n < 10 ? '0' + n : '' + n; }
