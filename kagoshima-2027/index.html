@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#1B4D3E">
+<title>가고시마 4일 일정 슬라이드</title>
+<style>
+:root{
+  --navy:#1B4D3E; --navy2:#133A2E; --gold:#C59B42; --goldl:#E6C87A; --bronze:#7E6524;
+  --cream:#FCFBF6; --cream2:#EEF2EC; --line:#DDE2D8; --ink:#1B2822; --mut:#526059;
+  --amber:#FBF4DE; --amberline:#D9BE78; --amberink:#6B5013;
+  --sage:#2F6B52; --sage-d:#2A5A45; --sage-l:#EAF1EC; --sage-line:#C5D6CB;
+  --bottom:#133A2E; --on-gold:#123A2E;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html,body{height:100%}
+html{background:#0E2A21;-webkit-text-size-adjust:100%}
+body{
+  background:#0E2A21;color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  letter-spacing:-.015em;font-variant-numeric:tabular-nums;
+  overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;
+}
+button{font:inherit;color:inherit;background:none;border:0;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none;letter-spacing:inherit}
+a{color:inherit}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--goldl);outline-offset:2px}
+
+/* ── 앱 프레임 ── */
+.app{position:fixed;inset:0;display:flex;flex-direction:column;width:100%;max-width:540px;margin:0 auto;background:var(--navy)}
+
+/* ── 상단 바 ── */
+.top{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;
+  background:var(--navy);color:#fff;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px 14px;
+}
+.sec{flex:1 1 auto;min-width:0;font-size:17px;font-weight:800;color:var(--goldl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.count{flex:0 0 auto;display:flex;align-items:baseline;gap:3px;padding:4px 10px 5px;border-radius:12px;background:rgba(255,255,255,.10);line-height:1}
+.count b{font-size:26px;font-weight:800;color:var(--goldl)}
+.count i{font-style:normal;font-size:15px;font-weight:700;color:#C9DBD2}
+.fs{flex:0 0 auto;display:flex;gap:3px;padding:3px;border-radius:13px;background:rgba(255,255,255,.12)}
+.fs button{min-width:48px;height:44px;padding:0 7px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#EAF2ED;transition:background-color .15s ease,color .15s ease,transform .1s ease}
+.fs button:active{transform:scale(.95)}
+.fs button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+.fs #fsPlus{font-size:21px;letter-spacing:-.02em}
+
+/* ── 가로 스와이프 덱 ── */
+.deck{
+  flex:1 1 auto;min-height:0;min-width:0;display:flex;
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;overscroll-behavior-x:contain;
+  background:var(--cream);touch-action:pan-x pan-y;
+}
+.deck::-webkit-scrollbar{display:none}
+
+.card{
+  flex:0 0 100%;width:100%;height:100%;min-width:0;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+  background:linear-gradient(180deg,#FCFBF6 0%,#F8F7EF 52%,#F5F2E9 100%);
+  color:var(--ink);
+  font-size:var(--card-fs,18px);line-height:1.42;
+  padding:16px 16px 26px;
+  word-break:keep-all;overflow-wrap:anywhere;
+  touch-action:pan-x pan-y;
+}
+html[data-fs="plus"] .card{font-size:calc(var(--card-fs,18px) + 3px)}
+.cin{min-height:100%;display:flex;flex-direction:column}
+
+/* ── 카드 안 기본 활자 ── */
+.ch{margin-bottom:12px}
+.ch::after{content:'';display:block;width:76px;height:2px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,var(--gold) 0%,rgba(197,155,66,0) 100%)}
+.eb{font-size:.88em;font-weight:800;color:var(--bronze);letter-spacing:.005em;margin-bottom:3px;line-height:1.35}
+h2{font-size:1.55em;line-height:1.24;font-weight:800;color:var(--navy);letter-spacing:-.035em}
+h3{display:flex;align-items:center;gap:.45em;flex-wrap:wrap;font-size:1.08em;line-height:1.3;font-weight:800;color:var(--navy);letter-spacing:-.03em;margin:18px 0 8px}
+h3::before{content:'';flex:0 0 auto;width:.42em;height:.42em;border-radius:50%;background:var(--gold)}
+h3.inbox{margin:0}
+h3.inbox::before{display:none}
+.h3sub{font-size:.78em;font-weight:700;color:var(--mut);letter-spacing:-.01em}
+
+.box{background:#FFFFFF;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 0 rgba(27,40,34,.04)}
+.box.gold{border:2px solid var(--gold);background:#FFFEF7}
+.box.sage{background:#F3F8F4;border-color:var(--sage-line)}
+.box.tint{background:var(--amber);border-color:var(--amberline)}
+.box.navy{background:var(--navy);border-color:var(--navy);color:#FCFBF6}
+.inset{background:var(--cream2);border-radius:12px;padding:9px 12px;margin-top:10px;font-size:.95em;line-height:1.5;color:#33473E}
+.inset b{font-weight:800;color:var(--navy)}
+.inset.mut{color:var(--mut);font-size:.9em}
+.mini{background:var(--amber);border:1.5px solid var(--amberline);border-radius:12px;padding:7px 12px;margin-top:9px;font-size:.9em;line-height:1.45;color:var(--amberink);font-weight:600}
+.mini b{font-weight:800;color:#57410F}
+.fine{font-size:.8em;line-height:1.5;color:var(--mut);font-weight:600}
+.fine b{color:var(--ink)}
+.inset .fine{font-size:.88em}
+
+.li{list-style:none}
+.li li{position:relative;padding:4px 0 4px .95em;font-size:1em;line-height:1.47}
+.li li::before{content:'';position:absolute;left:.12em;top:.68em;width:.3em;height:.3em;border-radius:50%;background:var(--gold)}
+.box.sage .li li::before{background:var(--sage)}
+.li b{font-weight:800;color:var(--navy)}
+
+.b{display:inline-flex;align-items:center;justify-content:center;font-size:.84em;font-weight:800;line-height:1.25;padding:3px 11px;border-radius:999px;white-space:nowrap;letter-spacing:-.01em}
+.b-navy{background:var(--navy);color:#F2DFAE}
+.b-gold{background:var(--gold);color:var(--navy)}
+.b-sage{background:var(--sage);color:#F8FBF9}
+.b-check{background:var(--amber);border:1.5px solid var(--amberline);color:var(--amberink)}
+.b-line{background:#fff;border:1.5px solid var(--gold);color:var(--bronze)}
+
+.note{background:var(--amber);border:2px solid var(--amberline);border-radius:16px;padding:11px 14px;margin-top:12px;font-size:.95em;line-height:1.52;color:#2C3A33}
+.note b{font-weight:800;color:var(--amberink)}
+
+.cfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;padding-top:9px;border-top:1.5px solid var(--line);font-size:.8em;line-height:1.35;color:var(--mut);font-weight:600}
+.cfoot b{flex:0 0 auto;font-size:1em;font-weight:800;color:var(--bronze);white-space:nowrap}
+
+/* ── 날씨 띠 ── */
+.wx{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#EAF1EC,#F7FAF5);border:1.5px solid var(--sage-line);border-radius:14px;padding:8px 12px;margin-bottom:10px}
+.wx-i{flex:0 0 auto;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#FFFFFF;border:1.5px solid var(--amberline)}
+.wx-i svg{display:block}
+.wx-txt{flex:1 1 auto;min-width:0}
+.wx-k{display:block;font-size:.8em;font-weight:800;color:var(--sage-d);line-height:1.35}
+.wx-v{display:block;font-size:.96em;font-weight:700;color:#26352E;line-height:1.42}
+.wx-v b{font-weight:800;color:var(--navy)}
+.wx-v em{font-style:normal;font-size:.84em;font-weight:700;color:var(--sage-d)}
+
+/* ── 표지 ── */
+.card.cover{
+  background:radial-gradient(125% 82% at 82% 4%,#2E6B57 0%,#1B4D3E 46%,#123A2E 100%);
+  color:#FCFBF6;padding:10px 18px 12px;
+}
+.cover .cin{justify-content:flex-start;text-align:center}
+.cv-art{display:block;width:auto;height:46px;margin:0 auto}
+.cv-kick{font-size:.95em;font-weight:800;color:var(--goldl);letter-spacing:-.01em;line-height:1.4}
+.card.cover h1{
+  font-family:Hahmlet,'Noto Serif KR',serif;font-weight:800;
+  font-size:1.9em;line-height:1.18;letter-spacing:-.03em;color:#F7FAF7;
+  text-shadow:0 2px 18px rgba(0,0,0,.25);margin-top:2px;
+}
+.cv-rule{display:flex;align-items:center;justify-content:center;gap:9px;margin:5px auto 4px;width:62%}
+.cv-rule::before,.cv-rule::after{content:'';flex:1 1 auto;height:1.5px;background:linear-gradient(90deg,rgba(197,155,66,0),var(--gold))}
+.cv-rule::after{background:linear-gradient(90deg,var(--gold),rgba(197,155,66,0))}
+.cv-rule i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);border-radius:1px}
+.cv-date{font-size:1.16em;font-weight:800;color:#F2DFAE;line-height:1.3;letter-spacing:-.02em}
+.cv-tag{font-family:Hahmlet,'Noto Serif KR',serif;font-size:.95em;font-weight:600;color:#D6E5DC;letter-spacing:-.01em;line-height:1.36;margin-top:2px}
+.cv-badge{display:inline-flex;margin-top:4px;background:var(--gold);color:var(--navy);font-size:.9em;font-weight:800;padding:4px 15px;border-radius:999px;line-height:1.28}
+
+.toc{margin-top:6px;text-align:left}
+.toc-h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.toc-h b{font-size:.9em;font-weight:800;color:var(--goldl);letter-spacing:.14em}
+.toc-h::after{content:'';flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(197,155,66,.65),rgba(197,155,66,0))}
+.toc-g{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.toc-i{
+  position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  min-height:44px;padding:3px 18px 3px 10px;border-radius:12px;text-align:left;
+  background:rgba(255,255,255,.05);border:1px solid rgba(230,200,122,.26);
+  transition:background-color .15s ease,transform .1s ease;
+}
+.toc-i:active{background:rgba(255,255,255,.12);transform:scale(.985)}
+.toc-i b{font-family:Bodoni Moda,Georgia,serif;font-size:.86em;font-weight:700;color:var(--goldl);letter-spacing:.03em;line-height:1.18}
+.toc-i span{font-size:.93em;font-weight:800;color:#F7FBF8;line-height:1.3;letter-spacing:-.02em}
+.toc-i::after{content:'›';position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1.15em;font-weight:700;line-height:1}
+.toc-i.wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:44px}
+.toc-i.wide b{flex:0 0 auto}
+
+.cv-foot{border-top:1.5px solid rgba(230,200,122,.3);padding-top:8px;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cv-foot p{flex:1 1 auto;min-width:0;text-align:left;font-size:.78em;line-height:1.45;color:#BFD6CB}
+.cv-pg{flex:0 0 auto;font-size:.8em;font-weight:800;color:#A9C6BA;letter-spacing:.05em;white-space:nowrap}
+
+/* ── 공통 리스트(시간표) ── */
+.step{display:flex;align-items:flex-start;gap:10px;background:#FFFFFF;border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:7px}
+.step .tm{flex:0 0 auto;font-size:1.26em;font-weight:800;color:var(--bronze);line-height:1.25;letter-spacing:-.02em;padding-top:1px}
+.step .st-b{flex:1 1 auto;min-width:0}
+.step .st-t{display:block;font-size:1em;font-weight:800;color:var(--navy);line-height:1.35}
+.step .st-s{display:block;font-size:.88em;color:var(--mut);line-height:1.4;font-weight:600;margin-top:1px}
+.step.hl{background:var(--navy);border-color:var(--navy)}
+.step.hl .tm{color:var(--goldl);font-size:1.5em}
+.step.hl .st-t{color:#F7FAF7;font-size:1.12em}
+.step.hl .st-s{color:#D6E7DD;font-size:.95em;font-weight:700}
+
+.tl .r{display:flex;align-items:baseline;gap:10px;padding:4px 0;font-size:1em;line-height:1.42}
+.tl .r .tm{flex:0 0 auto;font-size:1.08em;font-weight:800;color:var(--bronze);letter-spacing:-.02em}
+.tl .r .tx{flex:1 1 auto;min-width:0}
+
+/* ── 전체 일정 ── */
+.day{background:#FFFFFF;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px 9px;margin-bottom:9px}
+.day-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.day-h .b{font-size:.88em;padding:3px 11px}
+.day-d{font-size:1em;font-weight:800;color:var(--navy)}
+.day-w{margin-left:auto;font-size:.8em;font-weight:800;color:var(--sage-d);background:var(--sage-l);border:1.5px solid var(--sage-line);border-radius:999px;padding:2px 9px;white-space:nowrap;line-height:1.4}
+.day-t{font-size:1.06em;font-weight:800;color:var(--navy);line-height:1.34;margin:3px 0 3px;letter-spacing:-.02em}
+.day .tl .r{padding:2px 0}
+.day-f{font-size:.95em;font-weight:800;color:var(--bronze);margin-top:3px;line-height:1.4}
+
+/* ── 사실 타일 ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.fact{background:#FFFFFF;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.f-k{font-size:.82em;font-weight:800;color:var(--bronze);line-height:1.32}
+.f-v{font-size:1.4em;font-weight:800;color:var(--navy);line-height:1.22;letter-spacing:-.03em;margin-top:2px}
+.f-v.mid{font-size:1.16em}
+.f-s{font-size:.84em;color:var(--mut);line-height:1.4;font-weight:600;margin-top:3px}
+
+.hero{background:linear-gradient(135deg,#FCF7E4,#F5E8C4);border:2px solid var(--amberline);border-radius:16px;padding:11px 14px;margin-bottom:8px}
+.hero-k{font-size:.86em;font-weight:800;color:var(--amberink)}
+.hero-v{font-size:1.55em;font-weight:800;color:var(--navy);line-height:1.25;letter-spacing:-.03em;margin-top:1px}
+
+.facts{padding:4px 14px}
+.fr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-top:1px dashed var(--line);flex-wrap:nowrap}
+.fr:first-child{border-top:0}
+.fr-k{flex:1 1 auto;min-width:0;font-size:.86em;font-weight:700;color:var(--mut);line-height:1.35}
+.fr-v{flex:0 0 auto;font-size:1.12em;font-weight:800;color:var(--navy);text-align:right;line-height:1.3;letter-spacing:-.02em}
+
+/* ── 메뉴 ── */
+.menu .m{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}
+.menu .m:first-child{border-top:0;padding-top:2px}
+.m-l{flex:1 1 auto;min-width:0}
+.m-n{font-size:1.02em;font-weight:800;color:var(--navy);line-height:1.35;letter-spacing:-.02em}
+.m-d{font-size:.86em;font-weight:600;color:var(--mut);line-height:1.4;margin-top:1px}
+.m-p{flex:0 0 auto;font-size:1.2em;font-weight:800;color:var(--bronze);white-space:nowrap;line-height:1.3;text-align:right}
+.m-p small{display:block;font-size:.72em;font-weight:700;color:var(--mut);letter-spacing:-.01em}
+.tag{display:inline-block;font-size:.78em;font-weight:800;color:var(--amberink);background:var(--amber);border:1.5px solid var(--amberline);border-radius:999px;padding:0 8px;line-height:1.45;vertical-align:middle;white-space:nowrap;letter-spacing:-.01em}
+
+/* ── 박스 헤더 · 이름 ── */
+.bx-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bx-top{display:flex;gap:6px;flex-wrap:wrap}
+.bx-name{font-size:1.42em;font-weight:800;color:var(--navy);line-height:1.25;letter-spacing:-.03em;margin-top:8px}
+.bx-sub{font-size:.92em;color:var(--mut);font-weight:700;line-height:1.4}
+.bx-dist{font-size:.98em;font-weight:800;color:var(--bronze);margin-top:2px;line-height:1.4}
+.bx-tag{font-size:.95em;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.bx-note{font-size:.86em;font-weight:800;color:var(--bronze);letter-spacing:-.01em}
+
+/* ── 시간표 칩 (출발 시각) ── */
+.tbox{background:var(--cream2);border-radius:14px;padding:10px 12px;margin-top:10px}
+.tbox-t{font-size:.88em;font-weight:800;color:var(--navy);margin-bottom:6px}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.times span{display:flex;align-items:center;justify-content:center;height:40px;border-radius:10px;background:#FFFFFF;border:1.5px solid var(--line);font-size:1.02em;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.times span.on{background:var(--navy);border-color:var(--navy);color:#F2DFAE}
+.tbox .fine{margin-top:7px}
+
+/* ── 다이닝 타일 ── */
+.dt{display:flex;flex-direction:column;background:#FFFFFF;border:1.5px solid var(--line);border-radius:12px;padding:7px 12px;margin-bottom:6px}
+.dt b{font-size:1.02em;font-weight:800;color:var(--navy);letter-spacing:-.01em;line-height:1.33}
+.dt span{font-size:.88em;color:var(--mut);font-weight:600;line-height:1.4}
+.dt:last-child{margin-bottom:0}
+
+.sh{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 0;border-top:1px dashed var(--line)}
+.sh:first-of-type{border-top:0}
+.sh-k{font-size:.86em;font-weight:800;color:var(--bronze);line-height:1.35}
+.sh-v{font-size:1.14em;font-weight:800;color:var(--navy);line-height:1.32;letter-spacing:-.02em}
+
+.hours{font-family:Hahmlet,'Noto Serif KR',serif;font-size:1.24em;font-weight:800;color:var(--navy);line-height:1.3;margin-top:4px;letter-spacing:-.02em}
+
+/* ── 그림(코스 안내도) ── */
+figure.art{margin:8px 0 6px;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:#F2F6F1}
+figure.art svg{display:block;width:100%;height:auto}
+.art-cap{font-size:.9em;font-weight:700;color:var(--mut);line-height:1.45;margin:0 0 4px}
+.art-cap b{font-weight:800;color:var(--bronze)}
+.art-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
+.art-pair .art-cell{min-width:0}
+.art-pair figure.art{margin:0 0 4px}
+.art-pair .art-cap{font-size:.82em;margin:0}
+
+.hole{display:flex;align-items:center;gap:12px;margin-top:6px}
+.hole-n{flex:0 0 auto;font-family:Hahmlet,'Noto Serif KR',serif;font-size:2.9em;font-weight:800;color:var(--navy);line-height:1}
+.hole-t{flex:1 1 auto;min-width:0;font-size:.98em;font-weight:800;color:var(--navy);line-height:1.38;letter-spacing:-.02em}
+.holes{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin-bottom:6px}
+.holes div{font-size:.95em;line-height:1.42;padding:2px 0}
+.holes b{font-weight:800;color:var(--bronze);margin-right:.2em}
+.box.gold .fine{margin-top:6px}
+
+/* ── 저녁 · 코스 ── */
+.eve-name{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:8px}
+.eve-name h3{font-size:1.7em;margin:0;letter-spacing:-.03em}
+.eve-name span{font-size:.95em;color:var(--mut);font-weight:700}
+.courses{display:flex;gap:8px;margin-top:10px}
+.courses div{flex:1 1 0;background:var(--cream2);border-radius:12px;padding:7px 4px;text-align:center;min-width:0}
+.courses b{display:block;font-size:1.06em;font-weight:800;color:var(--navy);line-height:1.3;letter-spacing:-.02em}
+.courses span{display:block;font-size:.8em;color:var(--mut);font-weight:700;line-height:1.3}
+.course-cap{font-size:.86em;color:var(--mut);text-align:center;margin-top:5px;font-weight:600;line-height:1.4}
+
+/* ── 비용 ── */
+.costbox{padding:2px 12px 8px}
+.cr{padding:8px 0;border-top:1px solid var(--line)}
+.cr:first-child{border-top:0;padding-top:4px}
+.cr-l{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:1em;font-weight:800;color:var(--navy);line-height:1.35}
+.cr-s{flex:1 1 100%;font-size:.82em;font-weight:600;color:var(--mut);line-height:1.4}
+.cr-v{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:2px}
+.cr-v.col{flex-direction:column;align-items:flex-start;gap:0}
+.jpy{font-size:1.14em;font-weight:800;color:var(--bronze);letter-spacing:-.02em;line-height:1.3}
+.krw{font-size:1.14em;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.3;text-align:right;white-space:nowrap}
+.cr-v.col .krw{white-space:normal;text-align:left}
+.pill{display:inline-block;font-size:.78em;font-weight:800;line-height:1.4;padding:1px 8px;border-radius:999px;background:var(--cream2);border:1.5px solid var(--line);color:var(--mut);white-space:nowrap;letter-spacing:-.01em}
+.pill.done{background:#EAF3EC;border-color:#B7D3BF;color:#24583F}
+
+.total{background:var(--navy);color:#FCFBF6;border-radius:16px;padding:12px 14px;margin-top:9px}
+.total .tot-l{font-size:1.02em;font-weight:800;line-height:1.35}
+.total .tot-l span{font-size:.8em;font-weight:600;color:#B9D2C6;margin-left:5px}
+.total .tot-v{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:3px;flex-wrap:wrap}
+.total .tot-v .jpy{color:var(--goldl);font-size:1.24em}
+.total .tot-v .krw{color:#F7FAF7;font-size:1.24em}
+
+.sum{background:linear-gradient(135deg,#24604E,#1B4D3E);color:#FCFBF6;border-radius:18px;padding:14px 16px;margin-top:12px;border:1.5px solid rgba(197,155,66,.55)}
+.sum-k{font-size:.9em;font-weight:800;color:var(--goldl);line-height:1.35}
+.sum-v{font-family:Hahmlet,'Noto Serif KR',serif;font-size:1.62em;font-weight:800;color:#F7FAF7;line-height:1.28;letter-spacing:-.02em;margin-top:2px}
+.sum-s{font-size:.95em;font-weight:700;color:#B9D2C6;line-height:1.4}
+.sum-h{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(230,200,122,.4);font-size:1em;font-weight:700;color:#D9E8DF;line-height:1.4}
+.sum-h b{display:inline-block;font-size:1.12em;font-weight:800;color:#F2DFAE}
+
+/* ── 12장: 선입금 현황 강조 카드 ── */
+.prepay{background:linear-gradient(150deg,#24604E 0%,#1B4D3E 100%);color:#FCFBF6;border-radius:18px;padding:12px 15px 13px;margin-bottom:12px;border:2px solid var(--gold);box-shadow:0 2px 0 rgba(27,40,34,.10)}
+.pp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pp-badge{display:inline-block;font-size:.82em;font-weight:800;line-height:1.4;padding:2px 10px;border-radius:999px;background:var(--gold);color:var(--navy);letter-spacing:-.01em}
+.pp-8{font-size:.9em;font-weight:800;color:#F2DFAE;line-height:1.35}
+.pp-k{margin-top:6px;font-size:.88em;font-weight:800;color:var(--goldl);line-height:1.3}
+.pp-big{font-family:Hahmlet,'Noto Serif KR',serif;font-size:1.62em;font-weight:800;color:#F7FAF7;line-height:1.22;letter-spacing:-.02em}
+.pp-total{font-size:.9em;font-weight:700;color:#D9E8DF;line-height:1.42;margin-top:1px}
+.pp-total b{font-weight:800;color:#F2DFAE}
+.pp-sub{margin-top:4px;font-size:.93em;font-weight:600;color:#D9E8DF;line-height:1.46}
+.pp-sub b{font-weight:800;color:#F3F7F4}
+.pp-calc{margin-top:9px;padding-top:7px;border-top:1px dashed rgba(230,200,122,.5)}
+.pp-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:4px 0}
+.pp-line .k{flex:1 1 auto;min-width:0;font-size:.98em;font-weight:800;color:#D9E8DF;line-height:1.36}
+.pp-line .k em{font-style:normal;font-size:.84em;font-weight:600;color:#B9D2C6}
+.pp-line .v{flex:0 0 auto;font-size:1.12em;font-weight:800;color:#F7FAF7;line-height:1.3;letter-spacing:-.02em;white-space:nowrap;text-align:right}
+.pp-line.key .k{color:var(--goldl)}
+.pp-line.key .v{color:var(--goldl)}
+.pp-note{font-size:.84em;font-weight:600;color:#B9D2C6;line-height:1.42;margin:-1px 0 4px}
+.pp-note .nw{white-space:nowrap}
+.pp-lack{margin-top:6px;background:var(--amber);border:2px solid var(--gold);border-radius:14px;padding:8px 12px 9px}
+.pp-lack .a{font-size:1.04em;font-weight:800;color:#6B4E12;line-height:1.4}
+.pp-lack .a b{font-weight:800;color:var(--navy)}
+.pp-lack .s{font-size:.84em;font-weight:700;color:#57410F;line-height:1.42;margin-top:2px}
+
+.cash-k{font-size:1.02em;font-weight:800;color:var(--navy);line-height:1.35}
+.cash-k span{display:block;font-size:.82em;font-weight:600;color:var(--mut)}
+.cash-v{font-family:Hahmlet,'Noto Serif KR',serif;font-size:1.55em;font-weight:800;color:var(--navy);line-height:1.25;margin-top:2px;letter-spacing:-.02em}
+
+/* ── 체크리스트 ── */
+.chk{background:#FFFFFF;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:9px}
+.chk h4{display:flex;align-items:center;gap:8px;font-size:1.06em;font-weight:800;color:var(--navy);line-height:1.34;letter-spacing:-.025em;flex-wrap:wrap}
+.chk h4 .no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--navy);color:var(--goldl);font-size:.88em;font-weight:800}
+.chk h4 em{font-style:normal;font-size:.82em;color:var(--bronze);font-weight:800}
+.chk .li{margin-top:5px}
+.chk .li li{padding-top:3px;padding-bottom:3px;font-size:.97em}
+
+.wxgrid{margin-top:6px}
+.wxr{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-top:1px dashed var(--line);font-size:.95em;line-height:1.42}
+.wxr:first-child{border-top:0}
+.wxr b{flex:0 0 4.2em;font-weight:800;color:var(--sage-d)}
+.wxr span{flex:1 1 auto;min-width:0;font-weight:600;color:#2B3A33}
+
+.prep{margin-top:5px}
+.prep-i{padding:6px 0;border-top:1px dashed var(--line)}
+.prep-i:first-child{border-top:0}
+.prep-i b{display:block;font-size:.95em;font-weight:800;color:var(--sage-d);line-height:1.36}
+.prep-i span{display:block;font-size:.95em;line-height:1.45;color:#2B3A33;font-weight:600}
+.prep-i strong{font-weight:800;color:var(--navy)}
+.prep-i em{font-style:normal;font-size:.86em;color:var(--mut)}
+
+.wattr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:.8em;color:var(--mut);font-weight:600;line-height:1.4}
+.wlink{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:var(--navy);text-decoration:none;border-bottom:1px solid rgba(27,40,34,.30);padding-bottom:1px}
+.wlink svg{display:block}
+
+/* ── 하단 바: 목차 칩 · 이전/다음 ── */
+.bottom{flex:0 0 auto;background:var(--navy);padding:6px 0 calc(env(safe-area-inset-bottom,0px) + 8px)}
+.chips{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:0 12px 6px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:44px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.1);color:#EAF2ED;font-size:16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s ease-out,background-color .16s ease-out,color .16s ease-out}
+.chip:active{transform:scale(.96);background:rgba(255,255,255,.2)}
+.chip[aria-current="true"]{background:var(--gold);color:var(--navy)}
+.nav{display:flex;gap:10px;padding:0 12px}
+.arrow{flex:1 1 0;height:56px;border-radius:16px;background:rgba(255,255,255,.12);color:#FCFBF6;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:-.01em;transition:transform .12s ease-out,background-color .16s ease-out}
+.arrow:active{transform:scale(.98);background:rgba(255,255,255,.2)}
+.arrow[disabled]{opacity:.3;pointer-events:none}
+
+/* ── 14장: 가고시마 한눈에 알기 ── */
+.kx-hero{margin:0 0 10px;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#F2F6F1}
+.kx-hero svg{display:block;width:100%;height:auto}
+.kx-lead{font-size:1.04em;line-height:1.52;font-weight:700;color:var(--navy);background:#FFFFFF;border:1.5px solid var(--line);border-radius:16px;padding:11px 14px;margin-bottom:10px}
+.kx-lead b{color:var(--bronze);font-weight:800}
+.kx-item{display:flex;gap:10px;align-items:flex-start}
+.kx-ico{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--sage-l);border:1.5px solid var(--sage-line);display:flex;align-items:center;justify-content:center}
+.kx-ico svg{display:block}
+.kx-body{flex:1 1 auto;min-width:0}
+.kx-t{font-size:1.06em;font-weight:800;color:var(--navy);line-height:1.34;letter-spacing:-.02em}
+.kx-s{font-size:.95em;line-height:1.48;color:#2B3A33;font-weight:600;margin-top:1px}
+.kx-s b{font-weight:800;color:var(--navy)}
+.kx-list{list-style:none;margin-top:2px}
+.kx-list li{position:relative;padding:3px 0 3px .88em;font-size:.97em;line-height:1.45;color:#2B3A33;font-weight:600}
+.kx-list li::before{content:'';position:absolute;left:.1em;top:.66em;width:.28em;height:.28em;border-radius:50%;background:var(--gold)}
+.kx-list b{font-weight:800;color:var(--navy)}
+.kx-tip{display:flex;gap:10px;align-items:center;background:var(--amber);border:2px solid var(--amberline);border-radius:16px;padding:10px 14px;margin-top:12px}
+.kx-tip .kx-ico{background:#FFFFFF;border-color:var(--amberline)}
+.kx-tip .kx-t{color:var(--amberink)}
+
+/* ── PC 넓은 화면: 폰처럼 가운데 정렬 ── */
+@media (min-width:600px){
+  .app{box-shadow:0 0 60px rgba(0,0,0,.45)}
+}
+@media (max-height:680px){
+  .top{padding-top:calc(env(safe-area-inset-top,0px) + 5px);padding-bottom:5px}
+  .arrow{height:50px}
+  .chip{height:42px}
+}
+
+/* ── 세로 스크롤 안내: 하단 페이드 + '아래로 내려 더 보기' 알약 배지 ── */
+.scroll-fade{
+  position:absolute;left:0;right:0;
+  bottom:var(--bot-h,112px);height:66px;
+  background:linear-gradient(180deg,rgba(245,242,233,0) 0%,rgba(245,242,233,.52) 40%,rgba(245,242,233,.92) 76%,#F5F2E9 100%);
+  opacity:0;transition:opacity .28s ease;pointer-events:none;z-index:5;
+}
+.scroll-fade.on{opacity:1}
+.hint-wrap{
+  position:absolute;left:0;right:0;bottom:var(--bot-h,112px);
+  display:flex;justify-content:center;z-index:20;
+  padding:0 12px 14px;
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);
+  transition:opacity .24s ease,transform .24s ease,visibility 0s linear .24s;
+}
+.hint-wrap.on{opacity:1;visibility:visible;transform:none;transition:opacity .24s ease,transform .24s ease,visibility 0s}
+.scroll-hint{
+  pointer-events:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:46px;padding:0 22px 0 18px;border-radius:999px;
+  background:#1B4D3E;color:#F7FAF7;border:2.5px solid #C59B42;
+  font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;
+  box-shadow:0 10px 24px rgba(10,35,27,.34),inset 0 2px 0 rgba(197,155,66,.28);
+  animation:gentleBounce 1.7s ease-in-out infinite;
+  transition:background-color .15s ease,box-shadow .15s ease;
+}
+.hint-wrap.on .scroll-hint{pointer-events:auto}
+.scroll-hint:active{background:#133A2E;box-shadow:0 4px 12px rgba(10,35,27,.34)}
+.scroll-hint .ar{display:inline-block;color:#E6C87A;font-size:16px;line-height:1}
+@keyframes gentleBounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(5px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .scroll-hint{animation:none}
+}
+
+/* ══════════ PDF 내보내기 모드 (html.pdf) ══════════ */
+html.pdf .scroll-fade,html.pdf .hint-wrap{display:none !important}
+html.pdf,html.pdf body{background:#FCFBF6;overflow:visible;height:auto}
+html.pdf .app{position:static;display:block;max-width:none;width:420px;margin:0;background:var(--cream);box-shadow:none}
+html.pdf .top,html.pdf .bottom{display:none !important}
+html.pdf .deck{display:block;overflow:visible;width:420px;height:auto;background:var(--cream)}
+html.pdf .card{
+  width:420px;height:844px;flex:none;overflow:hidden;scroll-snap-align:none;
+  padding:18px 18px 12px;page-break-after:always;break-after:page;
+  font-size:var(--card-fs,18px);
+}
+html.pdf .cin{min-height:0}
+html.pdf .card.cover .cin{min-height:100%}
+html.pdf .card:last-child{page-break-after:auto;break-after:auto}
+html.pdf .card.cover{padding:16px 20px 14px}
+html.pdf .toc-i::after{display:none}
+html.pdf .toc-i{padding-right:10px}
+@page{size:420px 844px;margin:0}
+
+/* theme-extra */
+.bottom{background:var(--bottom)}
+.fs button[aria-pressed="true"],.b-gold,.cv-badge,.pp-badge,.chip[aria-current="true"]{color:var(--on-gold)}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <header class="top">
+    <span class="sec" id="secLabel">표지</span>
+    <span class="count" aria-live="polite"><b id="curNo">01</b><i>/ 14</i></span>
+    <div class="fs" role="group" aria-label="글자 크기 조절">
+      <button id="fsNorm" type="button" aria-pressed="true" aria-label="기본 글자 크기">가</button>
+      <button id="fsPlus" type="button" aria-pressed="false" aria-label="글자 더 크게">가+</button>
+    </div>
+  </header>
+
+  <main class="deck" id="deck" aria-label="가고시마 4일 일정 카드 14장 — 좌우로 넘겨 보세요">
+
+    <!-- ══════════ 01 표지 ══════════ -->
+    <article class="card cover" id="c1">
+      <div class="cin">
+        <svg class="cv-art" viewBox="0 0 220 84" aria-hidden="true">
+          <circle cx="170" cy="26" r="14" fill="none" stroke="#C59B42" stroke-width="1.6"/>
+          <path d="M22 66 L86 26 L106 26 L132 42 L166 66" fill="none" stroke="#E6C87A" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M86 26 q3 -11 14 -9 q-7 4 -4 11" fill="none" stroke="#C59B42" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M100 20 q6 -8 14 -4" fill="none" stroke="#C59B42" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+          <path d="M12 71 H208" stroke="#C59B42" stroke-width="1.2" opacity=".8"/>
+          <path d="M28 78 q9 -4 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" fill="none" stroke="#C59B42" stroke-width="1.2" opacity=".55"/>
+        </svg>
+        <div class="cv-kick">쉐라톤 가고시마 · 3박 4일 · 8명</div>
+        <h1>2027 가고시마<br>겨울 라운딩</h1>
+        <div class="cv-rule"><i></i></div>
+        <div class="cv-date">2027. 1. 9(토) ~ 1. 12(화)</div>
+        <div class="cv-tag">오랜 친구들과 함께하는 따뜻한 겨울 여행</div>
+        <div><span class="cv-badge">예정 · 참고용 안내</span></div>
+
+        <nav class="toc" aria-label="차례">
+          <div class="toc-h"><b>차 례</b></div>
+          <div class="toc-g">
+            <button class="toc-i" type="button" data-page="1"><b>02</b><span>한눈에 보는 3박 4일</span></button>
+            <button class="toc-i" type="button" data-page="2"><b>03–04</b><span>Day 1 · 도착과 첫날 저녁</span></button>
+            <button class="toc-i" type="button" data-page="4"><b>05–06</b><span>쉐라톤 가고시마</span></button>
+            <button class="toc-i" type="button" data-page="6"><b>07</b><span>Day 2 · 자유 관광</span></button>
+            <button class="toc-i" type="button" data-page="7"><b>08–09</b><span>난고쿠 CC</span></button>
+            <button class="toc-i" type="button" data-page="9"><b>10–11</b><span>미조베 CC</span></button>
+            <button class="toc-i" type="button" data-page="11"><b>12</b><span>비용 · 환전</span></button>
+            <button class="toc-i" type="button" data-page="12"><b>13</b><span>체크리스트 · 날씨 준비물</span></button>
+            <button class="toc-i wide" type="button" data-page="13"><b>14</b><span>가고시마 한눈에 알기</span></button>
+          </div>
+        </nav>
+
+        <div class="cv-foot">
+          <p>현지 사정 및 예약 회신에 따라 일부 시각·식당이 바뀔 수 있습니다.</p>
+          <div class="cv-pg">01 / 14</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ══════════ 02 전체 일정 ══════════ -->
+    <article class="card" id="c2">
+      <div class="cin">
+        <header class="ch">
+          <div class="eb">OVERVIEW · 전체 일정</div>
+          <h2>한눈에 보는 3박 4일</h2>
+        </header>
+
+        <section class="day">
+          <div class="day-h"><span class="b b-navy">DAY 1</span><span class="day-d">1/9 (토)</span><span class="day-w">맑음 2~10℃</span></div>
+          <div class="day-t">서울 출발 → 쉐라톤 체크인</div>
+          <div class="tl">
+            <div class="r"><span class="tm">14:40</span><span class="tx">인천 T2 출발 · KE2179</span></div>
+            <div class="r"><span class="tm">16:20</span><span class="tx">가고시마 공항 도착</span></div>
+            <div class="r"><span class="tm">17:00~17:30</span><span class="tx">리무진 → 중앙역</span></div>
+            <div class="r"><span class="tm">18:00~18:20</span><span class="tx">쉐라톤 체크인</span></div>
+          </div>
+          <div class="day-f">저녁 · 이치니산 본점 (확인 중)</div>
+        </section>
+
+        <section class="day">
+          <div class="day-h"><span class="b b-navy">DAY 2</span><span class="day-d">1/10 (일)</span><span class="day-w">구름 조금 4~13℃</span></div>
+          <div class="day-t">자유 관광 · 날씨 보고 선택</div>
+          <div class="tl">
+            <div class="r"><span class="tm">09:30</span><span class="tx">호텔 출발</span></div>
+            <div class="r"><span class="tm">플랜 A</span><span class="tx">센간엔 · 사쿠라지마</span></div>
+            <div class="r"><span class="tm">플랜 B</span><span class="tx">이부스키 모래찜질</span></div>
+            <div class="r"><span class="tm">14:00</span><span class="tx">덴몬칸 · 아뮤플라자 쇼핑</span></div>
+          </div>
+          <div class="day-f">식사·교통·입장은 현지 각출</div>
+        </section>
+
+        <section class="day">
+          <div class="day-h"><span class="b b-navy">DAY 3</span><span class="day-d">1/11 (월)</span><span class="day-w">흐림 10→16℃</span></div>
+          <div class="day-t">난고쿠 CC · 사쿠라지마 뷰 라운딩</div>
+          <div class="tl">
+            <div class="r"><span class="tm">06:30 → 06:50</span><span class="tx">호텔 조식 후 출발</span></div>
+            <div class="r"><span class="tm">07:44 / 07:51</span><span class="tx">티오프 (1조 / 2조)</span></div>
+            <div class="r"><span class="tm">16번 홀</span><span class="tx">사쿠라지마 뷰</span></div>
+            <div class="r"><span class="tm">라운드 후</span><span class="tx">지하 850m 온천</span></div>
+          </div>
+          <div class="day-f">저녁 · 콘치키쇼 (확인 중)</div>
+        </section>
+
+        <section class="day">
+          <div class="day-h"><span class="b b-navy">DAY 4</span><span class="day-d">1/12 (화)</span><span class="day-w">예보 밖 · 우천 대비</span></div>
+          <div class="day-t">미조베 CC · 라운딩 → 귀국</div>
+          <div class="tl">
+            <div class="r"><span class="tm">07:30 → 08:40</span><span class="tx">호텔 출발 · 접수</span></div>
+            <div class="r"><span class="tm">09:10 / 09:17</span><span class="tx">티오프 (1조 / 2조)</span></div>
+            <div class="r"><span class="tm">15:00</span><span class="tx">픽업 → 공항 15:10</span></div>
+            <div class="r"><span class="tm">17:30</span><span class="tx">KE2180 출발</span></div>
+          </div>
+          <div class="day-f">19:10 인천 T2 도착</div>
+        </section>
+
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>02 / 14</b></div>
+      </div>
+    </article>
+
+    <!-- ══════════ 03 DAY 1 ══════════ -->
+    <article class="card" id="c3">
+      <div class="cin">
+        <header class="ch">
+          <div class="eb">DAY 1 · 1/9 (토)</div>
+          <h2>출발 → 공항 리무진 → 쉐라톤 체크인</h2>
+        </header>
+
+        <div class="wx">
+          <span class="wx-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="4.5" fill="#D9A441"/><g stroke="#D9A441" stroke-width="2" stroke-linecap="round"><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></g></svg></span>
+          <div class="wx-txt"><span class="wx-k">1/9 (토) 도착 · 가고시마 날씨</span><span class="wx-v">대체로 맑음 · <b>2~10℃</b> · 강수확률 <b>0%</b> · 바람 약함</span></div>
+        </div>
+
+        <div class="step hl">
+          <div class="tm">11:40</div>
+          <div class="st-b"><span class="st-t">인천 T2 미팅 · 3시간 전</span><span class="st-s">3층 출발층 G 카운터 표지 앞</span></div>
+        </div>
+        <div class="step">
+          <div class="tm">14:40</div>
+          <div class="st-b"><span class="st-t">인천 T2 출발</span><span class="st-s">대한항공 KE2179</span></div>
+        </div>
+        <div class="step">
+          <div class="tm">16:20</div>
+          <div class="st-b"><span class="st-t">가고시마 공항 도착</span><span class="st-s">입국 심사 · 수하물 찾기</span></div>
+        </div>
+        <div class="step">
+          <div class="tm">17:00~17:30</div>
+          <div class="st-b"><span class="st-t">리무진 버스 탑승</span><span class="st-s">국내선 1층 8번 승강장</span></div>
+        </div>
+        <div class="step">
+          <div class="tm">18:00~18:20</div>
+          <div class="st-b"><span class="st-t">쉐라톤 도착 · 체크인</span><span class="st-s">체크인 15:00부터 가능</span></div>
+        </div>
+
+        <h3>인천 T2 대한항공 체크인 카운터</h3>
+        <div class="fine" style="margin:-4px 0 8px">2026.12.17 통합 개편 기준 · 최종 카운터는 당일 전광판 확인</div>
+
+        <div class="box gold">
+          <div class="f-k">우리 단체 기본 수속 · 일반석 · 일본행</div>
+          <div class="f-v">G~J 카운터</div>
+          <div class="f-s">2번 출국장 근처 · 셀프백드랍 G·H 카운터</div>
+        </div>
+        <div class="box">
+          <div class="f-k">일등석 · 프레스티지 · 모닝캄 등 우수회원 · 교통약자</div>
+          <div class="f-v mid">A~D 카운터</div>
+          <div class="f-s">1번 출국장 근처 · 셀프백드랍 B 카운터</div>
+        </div>
+        <div class="box">
+          <div class="f-k">참고 · 미주 · 동남아 · 중국 일반석</div>
+          <div class="f-v mid">D·F 카운터</div>
+          <div class="f-s">1번 출국장 근처</div>
+        </div>
+
+        <h3>공항 → 중앙역 리무진 버스</h3>
+        <div style="margin-bottom:8px"><span class="b b-gold">편도 1,500엔 · 약 38분</span></div>
+        <ul class="li">
+          <li>국제선 도착 후 왼쪽 <b>국내선 터미널 1층 8번 승강장</b> (도보 2~3분) · 예약 불필요</li>
+          <li><b>Suica/PASMO 사용 불가</b> · 승강장 뒤 권매기에서 카드·현금으로 구매</li>
+          <li>8명은 <b>종이표 8장 일괄 발권</b> 추천 · 골프백은 하부 트렁크</li>
+        </ul>
+        <div class="tbox">
+          <div class="tbox-t">16시대 이후 공식 출발 시각</div>
+          <div class="times">
+            <span>16:00</span><span>16:10</span><span>16:20</span><span>16:30</span>
+            <span>16:45</span><span class="on">17:00</span><span class="on">17:10</span><span class="on">17:20</span>
+            <span class="on">17:30</span><span>17:45</span><span>17:55</span>
+          </div>
+          <div class="fine">진한 칸 = 16:20 도착 시 탑승에 알맞은 차</div>
+        </div>
+
+        <h3>중앙역 → 쉐라톤</h3>
+        <div class="box">
+          <ul class="li">
+            <li><b>무료 셔틀</b> — 중앙역 터미널 빌딩 1층 3번 승강장, 매시 <b>:15 · :45</b></li>
+            <li><b>택시</b> — 약 11분 (약 1.9km) · 2대 분승</li>
+            <li>도착 후 <b>15:00부터 체크인</b> · 짐은 프런트 보관</li>
+          </ul>
+          <div class="inset"><b>첫날 저녁은</b> 도착 상황에 맞춰 → 다음 장에서 선택</div>
+        </div>
+
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>03 / 14</b></div>
+      </div>
+    </article>
+
+    <!-- ══════════ 04 DAY 1 저녁 ══════════ -->
+    <article class="card" id="c4">
+      <div class="cin">
+        <header class="ch">
+          <div class="eb">DAY 1 · 1/9 (토) 저녁 · 18:30경 · 8명</div>
+          <h2>도착 첫날 저녁 — 상황 따라 선택</h2>
+        </header>
+
+        <div class="box gold">
+          <div class="bx-top"><span class="b b-gold">1순위</span><span class="b b-check">예약 확인 중</span></div>
+          <div class="bx-name">이치니산 본점</div>
+          <div class="bx-sub">遊食豚彩 いちにぃさん</div>
+          <div class="bx-dist">쉐라톤에서 400m · 도보 6분</div>
+          <ul class="li">
+            <li>원조 메밀육수 흑돼지 샤부샤부</li>
+            <li>코스 <b>4,200 · 4,800 · 6,500엔</b></li>
+            <li>노미호다이(술·음료 무제한) +1,600~2,500엔</li>
+            <li>매일 11:00~21:30</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <div class="bx-top"><span class="b b-line">예약 안 될 때 대체</span></div>
+          <div class="bx-name">미시마축산 중앙역점</div>
+          <div class="bx-sub">三島畜産 · 중앙역</div>
+          <div class="bx-dist">전석 완전 개인실</div>
+          <ul class="li">
+            <li>가고시마 3대 명물 코스 <b>5,000엔</b><br><span class="fine">10품 + 2.5시간 노미호다이</span></li>
+            <li>겨울 코스 3,500~4,500엔</li>
+            <li>16:00~24:00 · 연중무휴</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <div class="bx-top"><span class="b b-line">다른 선택 · 덴몬칸 (차 4~6분)</span></div>
+          <div class="bx-name">덴몬칸 · 호텔 안</div>
+          <div class="bx-sub">느긋하게 다른 메뉴를 원할 때</div>
+          <ul class="li">
+            <li><b>우메노하나</b> — 유바 가이세키 (15층 전망)</li>
+            <li><b>쿠로부타</b> — 흑돼지 카츠·샤부 (토요일)</li>
+            <li><b>난사쓰농장</b> — 향토요리 · 완전 개인실</li>
+            <li><b>SATSUMAGMA</b> — 호텔 안 이자카야·소주 18:00~23:00</li>
+          </ul>
+        </div>
+
+        <div class="note"><b>모든 예약은 확정 전입니다.</b> 쉐라톤 컨시어지에 8인 사전 확인을 요청해 두었고 회신을 기다리는 중입니다. 회신 전까지는 <b>1순위 이치니산 → 대체 미시마축산</b> 순으로 보고 계시면 됩니다.</div>
+
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>04 / 14</b></div>
+      </div>
+    </article>
+
+    <!-- ══════════ 05 호텔 ① ══════════ -->
+    <article class="card" id="c5">
+      <div class="cin">
+        <header class="ch">
+          <div class="eb">STAY ① · 쉐라톤 가고시마</div>
+          <h2>가고시마 첫 외자계 5성급, 쉐라톤 가고시마</h2>
+        </header>
+
+        <div class="grid2">
+          <div class="fact"><div class="f-k">개관</div><div class="f-v">2023. 5. 16</div><div class="f-s">가고시마 최초 외자계 5성급 신상</div></div>
+          <div class="fact"><div class="f-k">객실</div><div class="f-v">228실</div><div class="f-s">이번 투숙은 3박 3객실</div></div>
+          <div class="fact"><div class="f-k">객실 면적</div><div class="f-v">35㎡ 이상</div><div class="f-s">전 객실 · 킹룸 샤워부스 / 트윈룸 욕조·화장실 분리</div></div>
+          <div class="fact"><div class="f-k">체크인 / 아웃</div><div class="f-v mid">15:00 / 12:00</div><div class="f-s">12시 여유 체크아웃</div></div>
+        </div>
+
+        <h3>위치 · 오시는 길</h3>
+        <div class="box">
+          <ul class="li">
+            <li>가고시마시 <b>고라이초 43-15</b></li>
+            <li>시전(노면전차) <b>다케노하시 정류장 도보 1분</b></li>
+            <li>가고시마 중앙역까지 <b>무료 셔틀 약 10분</b></li>
+            <li>공항 리무진 하차지(중앙역)에서 셔틀 또는 택시</li>
+          </ul>
+          <div class="inset">도착 첫날 <b>18:00~18:20</b> 체크인 예정 · 마지막 날 <b>07:30</b> 출발이라 24시간 프런트에서 이른 체크아웃 가능</div>
+        </div>
+
+        <h3>객실 · 편의</h3>
+        <div class="box">
+          <ul class="li">
+            <li>전 객실 <b>35㎡ 이상</b> — 킹룸은 샤워부스, 트윈룸은 욕조와 화장실 분리</li>
+            <li><b>가습기 · 공기청정기</b> · 잠옷 · 슬리퍼</li>
+            <li><b>전관 무료 Wi-Fi</b> · 피트니스 무료</li>
+            <li>이번 투숙: <b>3박 3객실 · 조식·도시세 포함</b> (카드 결제)</li>
+          </ul>
+          <div class="inset mut">다음 장 — 5층 천연 온천 · 조식 뷔페 · 다이닝 5곳 · 무료 셔틀</div>
+        </div>
+
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>05 / 14</b></div>
+      </div>
+    </article>
+
+    <!-- ══════════ 06 호텔 ② ══════════ -->
+    <article class="card" id="c6">
+      <div class="cin">
+        <header class="ch">
+          <div class="eb">STAY ② · 쉐라톤 가고시마</div>
+          <h2>5층 천연 온천 · 조식 · 다이닝 · 무료 셔틀</h2>
+        </header>
+
+        <div class="box gold">
+          <div class="bx-head"><h3 class="inbox">5층 천연 온천</h3><span class="b b-gold">투숙객 무료</span></div>
+          <div class="hours">06:00~12:00 · 15:00~25:00</div>
+          <ul class="li" style="margin-top:4px">
+            <li>100% 겐센 카케나가시 (원천 직수) · 나트륨 염화물천</li>
+            <li>피로회복·관절통·신경통 · 내탕·노천탕·사우나·냉탕·족탕(足湯)</li>
+          </ul>
+          <div class="mini">1/7(목) 정기점검 — 1/9~12 투숙 기간은 정상 이용</div>
+        </div>
+
+        <div class="box sage">
+          <div class="bx-head"><h3 class="inbox">조식 뷔페 · Daily Social</h3><span class="b b-sage">06:30~10:30</span></div>
+          <ul class="li" style="margin-top:4px">
+            <li>흑돼지 소시지 · 케이한(닭고기 밥) · 코미칸 우동</li>
+            <li>쉐라톤 로고 사츠마아게 · 즉석 오믈렛 · 팬케이크</li>
+          </ul>
+          <div class="mini">1/11 난고쿠 <b>06:50 출발일에도 06:30 오픈 직후</b> 가볍게 식사 가능</div>
+        </div>
+
+        <h3>다이닝 · 총 5곳 <span class="h3sub">19층 · 최상층 루프탑 · 로비</span></h3>
+        <div class="dt"><b>FLYING HOG GRILL</b><span>19층 · 사쿠라지마 뷰 · 흑우·흑돼지 · 최대 10인 개인실</span></div>
+        <div class="dt"><b>VIVARIUM</b><span>최상층 루프탑 바 · 18:00~24:00</span></div>
+        <div class="dt"><b>SATSUMAGMA</b><span>이자카야 · 가고시마 소주 · 18:00~23:00</span></div>
+        <div class="dt"><b>&amp;More by Sheraton</b><span>1층 카페 · 08:00~20:00</span></div>
+        <div class="dt"><b>Daily Social</b><span>조식 뷔페 · 06:30~10:30</span></div>
+
+        <h3>무료 셔틀 <span class="h3sub">예약 불필요 · 호텔 1층 출발</span></h3>
+        <div class="box">
+          <div class="sh"><span class="sh-k">호텔 → 중앙역</span><span class="sh-v">10:00~21:30 · 매시 :00 · :30</span></div>
+          <div class="sh"><span class="sh-k">중앙역 → 호텔</span><span class="sh-v">09:45~21:15 · 매시 :15 · :45</span></div>
+          <div class="sh"><span class="sh-k">중앙역 승차</span><span class="sh-v">터미널 빌딩 1층 3번 승강장</span></div>
+        </div>
+
+        <div class="note"><b>생활 팁</b> — 피트니스 무료 · 호텔 안에는 <b>편의점·매점이 없습니다.</b> 간식·생수·안주는 중앙역이나 근처에서 미리 구매해 두세요.</div>
+
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>06 / 14</b></div>
+      </div>
+    </article>
+
+    <!-- ══════════ 07 DAY 2 ══════════ -->
+    <article class="card" id="c7">
+      <div class="cin">
+        <header class="ch">
+          <div class="eb">DAY 2 · 1/10 (일) · 자유 관광</div>
+          <h2>하루 자유 일정 — 아침 날씨 보고 선택</h2>
+        </header>
+
+        <div class="wx">
+          <span class="wx-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="9" cy="9" r="3.6" fill="#D9A441"/><g stroke="#D9A441" stroke-width="1.8" stroke-linecap="round"><path d="M9 1.8v1.8M9 14.4v1.8M1.8 9h1.8M14.4 9h1.8M3.9 3.9l1.3 1.3M12.8 12.8l1.3 1.3M14.1 3.9l-1.3 1.3M5.2 12.8l-1.3 1.3"/></g><path d="M10 19.5h8.2a2.9 2.9 0 0 0 .4-5.77A4.3 4.3 0 0 0 10.6 14 2.75 2.75 0 0 0 10 19.5z" fill="#B9C9CE"/></svg></span>
+          <div class="wx-txt"><span class="wx-k">1/10 (일) 자유 관광 · 가고시마 날씨</span><span class="wx-v">구름 조금 · <b>4~13℃</b> · 강수확률 <b>0%</b> · 바람 약함 <em>— 여행 최적!</em></span></div>
+        </div>
+
+        <div class="box gold">
+          <div class="bx-head"><span class="b b-gold">플랜 A</span><span class="bx-tag">맑은 날 추천 · 전망·정원 중심</span></div>
+          <div class="tl" style="margin-top:4px">
+            <div class="r"><span class="tm">09:30</span><span class="tx">호텔 출발 → 센간엔 <span class="fine">(노면전차+JR 또는 택시 약 25분)</span></span></div>
+            <div class="r"><span class="tm">10:15</span><span class="tx">센간엔 정원 산책 · 고텐 말차 체험 · 문화재 스타벅스 휴식 &amp; 사쿠라지마 전망</span></div>
+            <div class="r"><span class="tm">12:15</span><span class="tx">시티뷰 버스 → 덴몬칸 <span class="fine">(약 35~40분)</span></span></div>
+            <div class="r"><span class="tm">13:00</span><span class="tx">점심·쇼핑 — 덴몬칸 → 아뮤플라자</span></div>
+            <div class="r"><span class="tm">16:40</span><span class="tx">시로야마 전망대 일몰·야경 → 택시 약 10분 복귀</span></div>
+          </div>
+          <div class="inset" style="margin-top:8px"><b>1인 예상 2,800~4,100엔</b> <span class="fine">(식비·쇼핑 제외)</span></div>
+        </div>
+
+        <div class="box">
+          <div class="bx-head"><span class="b b-sage">플랜 B</span><span class="bx-tag">비 오는 날 추천 · 온천·실내 중심</span></div>
+          <div class="tl" style="margin-top:4px">
+            <div class="r"><span class="tm">09:30</span><span class="tx">호텔 출발 → 중앙역 · <b>09:56</b> 이부스키행 열차</span></div>
+            <div class="r"><span class="tm">10:50</span><span class="tx">이부스키역 → 사라쿠(택시 5분) · 모래찜질 &amp; 대욕장 온천</span></div>
+            <div class="r"><span class="tm">12:57</span><span class="tx">열차 → <b>13:48</b> 중앙역 복귀</span></div>
+            <div class="r"><span class="tm">14:00</span><span class="tx">아뮤플라자 · 덴몬칸 실내 쇼핑</span></div>
+            <div class="r"><span class="tm">18:00</span><span class="tx">호텔 복귀 · 온천 → 저녁 식사 후 피로 해소</span></div>
+          </div>
+          <div class="inset" style="margin-top:8px"><b>1인 예상 6,500~11,000엔</b> <span class="fine">(식비·쇼핑 제외)</span></div>
+        </div>
+
+        <div class="box tint">
+          <div class="f-k">플랜 C · 가장 가까운 반나절</div>
+          <div class="day-t" style="margin-top:2px">덴몬칸 아케이드 · 중앙역 아뮤플라자</div>
+          <div class="f-s">쇼핑·카페 · 지붕 덮인 아케이드 · 현지 각출</div>
+        </div>
+
+        <div class="note">두 플랜 모두 <b>일반열차 이용 시 사전 예약 불필요.</b> 당일 아침 날씨와 사쿠라지마 시야를 보고 결정하세요. <b>1/10 식사·교통·입장은 현지 각출</b>입니다.</div>
+
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>07 / 14</b></div>
+      </div>
+    </article>
+
+    <!-- ══════════ 08 난고쿠 CC ══════════ -->
+    <article class="card" id="c8">
+      <div class="cin">
+        <header class="ch">
+          <div class="eb">DAY 3 · 1/11 (월) · 난고쿠 CC</div>
+          <h2>난고쿠 컨트리클럽 — 사쿠라지마 뷰 라운딩</h2>
+        </header>
+
+        <div class="hero">
+          <div class="hero-k">티타임</div>
+          <div class="hero-v">1조 07:44 · 2조 07:51</div>
+        </div>
+        <div class="box facts" style="padding-top:2px;padding-bottom:2px">
+          <div class="fr"><span class="fr-k">라운딩 요금 · 교통 포함·식사 제외</span><span class="fr-v">1인 16,500엔</span></div>
+          <div class="fr"><span class="fr-k">코스</span><span class="fr-v">18홀 파72 · 6,188Y</span></div>
+          <div class="fr"><span class="fr-k">난이도</span><span class="fr-v">3 / 5 · 보통</span></div>
+        </div>
+
+        <div class="wx">
+          <span class="wx-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M7 18.5h10.2a3.6 3.6 0 0 0 .5-7.17A5.3 5.3 0 0 0 7.3 10.4 4 4 0 0 0 7 18.5z" fill="#B9C9CE"/><path d="M9 21.4l-.8 1.4M13 21.4l-.8 1.4M17 21.4l-.8 1.4" stroke="#6E8B94" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div class="wx-txt"><span class="wx-k">1/11 (월) 난고쿠 CC · 가고시마 날씨</span><span class="wx-v">낮 <b>흐림</b> (라운딩 시간대 강수 <b>0%</b>) · 아침 <b>10℃</b> → 낮 <b>14~16℃</b> <em>(생각보다 포근!)</em> · 밤 22시 이후 이슬비 30~53%</span></div>
+        </div>
+
+        <div class="box gold">
+          <div class="bx-head"><span class="b b-gold">시그니처 홀</span><span class="bx-note">파3 · 221Y (화이트 205·169Y)</span></div>
+          <figure class="art">
+            <svg viewBox="0 0 360 236" role="img" aria-label="난고쿠 16번 홀 공략 개념도 — 해발 250미터 티에서 약 30야드 내리막 그린, 정면에 긴코만과 사쿠라지마">
+              <defs>
+                <linearGradient id="n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFCF6"/><stop offset="1" stop-color="#D6E9EA"/></linearGradient>
+                <linearGradient id="n-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86B4B8"/><stop offset="1" stop-color="#3F6F7A"/></linearGradient>
+                <linearGradient id="n-grs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BC08A"/><stop offset="1" stop-color="#2E7B55"/></linearGradient>
+                <linearGradient id="n-vol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7F86"/><stop offset="1" stop-color="#3A4E57"/></linearGradient>
+              </defs>
+              <rect x="0" y="0" width="360" height="236" fill="url(#n-sky)"/>
+              <circle cx="304" cy="44" r="21" fill="#F3D27A" opacity=".92"/>
+              <!-- 사쿠라지마 -->
+              <path d="M116 128 L172 52 Q180 40 190 40 Q200 40 208 52 L264 128 Z" fill="url(#n-vol)"/>
+              <path d="M172 52 Q180 40 190 40 Q200 40 208 52 L199 60 Q190 50 181 60 Z" fill="#4C636C"/>
+              <path d="M196 38 q8 -13 23 -11 q13 2 17 -10 q4 -10 18 -10" fill="none" stroke="#FAF6E6" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+              <path d="M206 30 q6 -8 14 -6" fill="none" stroke="#FAF6E6" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+              <text x="190" y="108" text-anchor="middle" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#F4F8F4">사쿠라지마</text>
+              <!-- 바다 -->
+              <rect x="0" y="128" width="360" height="62" fill="url(#n-sea)"/>
+              <g stroke="#DCEBEA" stroke-width="1.4" stroke-linecap="round" opacity=".55">
+                <path d="M258 137 q8 -3 16 0 t16 0 t16 0 t16 0"/>
+                <path d="M272 150 q8 -3 16 0 t16 0 t16 0"/>
+                <path d="M294 162 q8 -3 16 0 t16 0 t16 0"/>
+              </g>
+              <text x="188" y="152" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#F2FAFA">긴코만</text>
+              <!-- 지형: 티 왼쪽 높음 → 그린 오른쪽 낮음 -->
+              <path d="M0 236 L0 112 L56 112 L56 116 L228 176 L360 176 L360 236 Z" fill="url(#n-grs)"/>
+              <path d="M56 112 L56 116 L228 176" fill="none" stroke="#1F5A3E" stroke-width="1.6" opacity=".55"/>
+              <!-- 티 -->
+              <rect x="22" y="104" width="32" height="8" rx="3" fill="#F7FAF4" stroke="#C59B42" stroke-width="1.2"/>
+              <circle cx="54" cy="101" r="4.2" fill="#FFFFFF" stroke="#C59B42" stroke-width="1.4"/>
+              <text x="20" y="101" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#1B4D3E">티</text>
+              <!-- 탄도 -->
+              <path d="M58 99 Q148 20 290 150" fill="none" stroke="#C59B42" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 8"/>
+              <!-- 거리 배지 -->
+              <rect x="108" y="10" width="78" height="26" rx="13" fill="#1B4D3E"/>
+              <text x="147" y="28.5" text-anchor="middle" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="15" font-weight="800" fill="#F2DFAE">221Y</text>
+              <!-- 해발 배지 -->
+              <rect x="10" y="122" width="98" height="26" rx="13" fill="#1B4D3E"/>
+              <text x="59" y="140.5" text-anchor="middle" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#F2DFAE">해발 250m</text>
+              <!-- 급내리막 배지 -->
+              <rect x="78" y="150" width="118" height="26" rx="13" fill="#FFFFFF" stroke="#C59B42" stroke-width="1.5"/>
+              <text x="137" y="168.5" text-anchor="middle" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#1B4D3E">급내리막 -30Y</text>
+              <!-- 그린 -->
+              <ellipse cx="299" cy="176" rx="33" ry="8" fill="#BFE0B4" stroke="#2F7A55" stroke-width="1.6"/>
+              <line x1="306" y1="146" x2="306" y2="176" stroke="#1B4D3E" stroke-width="2.6"/>
+              <polygon points="306,146 325,152 306,158" fill="#C59B42"/>
+              <text x="252" y="199" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#F4F8F4">그린</text>
+              <!-- 벙커 -->
+              <ellipse cx="342" cy="188" rx="12" ry="4.6" fill="#F3E4BE" stroke="#C59B42" stroke-width="1.2"/>
+              <!-- OB -->
+              <line x1="240" y1="170" x2="240" y2="186" stroke="#1B4D3E" stroke-width="2.4"/>
+              <circle cx="240" cy="168" r="3.6" fill="#C59B42" stroke="#1B4D3E" stroke-width="1.2"/>
+              <text x="234" y="198" text-anchor="end" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#F4F8F4">OB</text>
+            </svg>
+          </figure>
+          <div class="art-cap"><b>16번 홀</b> · 해발 250m 고지에서 긴코만·사쿠라지마를 정면으로 — 급내리막 <b>-30Y</b></div>
+          <div class="hole"><div class="hole-n">16</div><div class="hole-t">해발 250m 고지에서<br>긴코만·사쿠라지마를 정면으로</div></div>
+          <ul class="li" style="margin-top:4px">
+            <li>급내리막 → <b>약 30Y 짧은 클럽</b>으로 편하게</li>
+            <li>왼쪽 앞 OB · 오른쪽 벙커 · 그린은 오른쪽 경사</li>
+          </ul>
+          <div class="fine">거리·지형을 단순화한 공략 개념도입니다.</div>
+        </div>
+
+        <h3>라운딩 순서</h3>
+        <div class="step">
+          <div class="tm">06:30</div>
+          <div class="st-b"><span class="st-t">호텔 조식 → 06:50 출발</span><span class="st-s">골프장 차량 픽업 · 약 19분</span></div>
+        </div>
+        <div class="step">
+          <div class="tm">07:09~07:15</div>
+          <div class="st-b"><span class="st-t">도착 · 프런트 접수</span><span class="st-s">락커키 수령 · 카트 이동</span></div>
+        </div>
+        <div class="step">
+          <div class="tm">07:44 / 07:51</div>
+          <div class="st-b"><span class="st-t">티오프 (1조 / 2조)</span><span class="st-s">일출 07:18 직후 · 아침 10℃</span></div>
+        </div>
+        <div class="step">
+          <div class="tm">9홀 후</div>
+          <div class="st-b"><span class="st-t">점심 휴식</span><span class="st-s">2층 전망 레스토랑 · 확인 중</span></div>
+        </div>
+        <div class="step">
+          <div class="tm">라운드 후</div>
+          <div class="st-b"><span class="st-t">온천</span><span class="st-s">지하 850m · 18:30까지</span></div>
+        </div>
+
+        <div class="box" style="margin-top:12px">
+          <h3 class="inbox" style="margin-bottom:6px">주요 홀 한눈에</h3>
+          <div class="holes">
+            <div><b>1번</b> 파4 · 좌우 OB 주의</div>
+            <div><b>15번</b> 파3 · 오버 주의</div>
+            <div><b>8번</b> 파5 · 티 앞 연못</div>
+            <div><b>18번</b> 파4 · 250Y 이상 연못</div>
+            <div><b>11번</b> 파4 · 왼쪽 OB 금지</div>
+            <div><b>9번</b> 파4 · 포대 그린</div>
+          </div>
+          <div class="fine">카트 5인승 리모컨+GPS · 페어웨이 진입 불가 · 바람을 막는 지형물 없음</div>
+        </div>
+
+        <div class="note"><b>꼭 기억</b> — 클럽 조식은 08:00~라 이용 불가. <b>호텔 조식(06:30~) 후 06:50 출발.</b> 캐디 동반 여부 · 하프 휴식 방식은 확인 중입니다.</div>
+
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>08 / 14</b></div>
+      </div>
+    </article>
+
+    <!-- ══════════ 09 난고쿠 점심 · 온천 · 저녁 ══════════ -->
+    <article class="card" id="c9">
+      <div class="cin">
+        <header class="ch">
+          <div class="eb">DAY 3 · 1/11 (월) · 난고쿠 CC</div>
+          <h2>난고쿠 점심 · 온천 · 저녁</h2>
+        </header>
+
+        <div class="box">
+          <div class="bx-head"><h3 class="inbox">점심 · 2층 전망 레스토랑</h3><span class="b b-gold">11:00~15:00</span></div>
+          <div class="bx-sub" style="margin-top:2px">사쿠라지마·긴코만이 보이는 뷰 · 클럽 대표 메뉴</div>
+          <div class="menu" style="margin-top:4px">
+            <div class="m">
+              <div class="m-l"><div class="m-n">남국 짬뽕 <span class="tag">1번 인기</span></div><div class="m-d">주먹밥 포함 · 재료 가득한 국물 짬뽕</div></div>
+              <div class="m-p">1,450엔</div>
+            </div>
+            <div class="m">
+              <div class="m-l"><div class="m-n">흑돼지 돈카츠 정식</div><div class="m-d">가고시마 명물 · 흑돼지 로스</div></div>
+              <div class="m-p">2,060엔</div>
+            </div>
+            <div class="m">
+              <div class="m-l"><div class="m-n">장어덮밥 (우나주)</div><div class="m-d">남국 사라우동 1,350엔 · 미소라멘 세트 1,450엔</div></div>
+              <div class="m-p">2,500엔</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box sage">
+          <div class="bx-head"><h3 class="inbox">라운드 후 온천</h3><span class="b b-sage">18:30까지</span></div>
+          <ul class="li" style="margin-top:4px">
+            <li>지하 850m에서 솟는 <b>단순온천</b></li>
+            <li><b>사우나 없음 · 노천 없음</b></li>
+            <li>수건·어메니티 제공 여부는 현지 확인</li>
+          </ul>
+        </div>
+
+        <div class="box gold">
+          <div class="bx-head"><span class="b b-gold">저녁 · 18:30경 · 8명</span><span class="b b-check">확인 중</span></div>
+          <div class="eve-name"><h3>콘치키쇼</h3><span>魂稚喜笑</span></div>
+          <div class="bx-sub" style="margin-top:2px">덴몬칸 · <b style="color:var(--bronze);font-weight:800">10명 개인실</b> · 사시미·철판 이자카야 · 쉐라톤에서 차 4~6분</div>
+          <div class="courses">
+            <div><b>4,500엔</b><span>코스</span></div>
+            <div><b>5,500엔</b><span>코스</span></div>
+            <div><b>6,500엔</b><span>코스</span></div>
+          </div>
+          <div class="course-cap">2시간 노미호다이(술·음료 무제한) 포함 코스</div>
+          <ul class="li" style="margin-top:6px">
+            <li>모둠 사시미 · 흑돼지 톤페이야키</li>
+            <li>영계 반마리 통튀김 · 아부리 시메사바</li>
+            <li>영업 17:30~24:00</li>
+          </ul>
+          <div class="inset"><b>확인 중</b> — 1/11(월) 영업 여부와 8인 개인실 가능 여부를 쉐라톤 컨시어지에 문의해 두었습니다.</div>
+          <div class="inset mut"><b>다른 후보</b> — 이치니산 본점(도보 6분) · 우메노하나 · 회전초밥 멧케몬(1/11 월 영업)</div>
+        </div>
+
+        <div class="note"><b>저녁 예약은 확인 중</b>입니다. 8인 개인실 사전 확인을 요청해 두었고, 회신 전까지는 콘치키쇼를 1순위로 보고 계시면 됩니다.</div>
+
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>09 / 14</b></div>
+      </div>
+    </article>
+
+    <!-- ══════════ 10 미조베 CC ══════════ -->
+    <article class="card" id="c10">
+      <div class="cin">
+        <header class="ch">
+          <div class="eb">DAY 4 · 1/12 (화) · 미조베 CC</div>
+          <h2>미조베 컨트리클럽 — 공항 12분, 챔피언 코스</h2>
+        </header>
+
+        <div class="hero">
+          <div class="hero-k">티타임</div>
+          <div class="hero-v">1조 09:10 · 2조 09:17</div>
+        </div>
+        <div class="box facts" style="padding-top:2px;padding-bottom:2px">
+          <div class="fr"><span class="fr-k">라운딩 요금 · 세금 포함·식사 제외</span><span class="fr-v">1인 8,080엔</span></div>
+          <div class="fr"><span class="fr-k">코스</span><span class="fr-v">18홀 파72 · 6,996Y</span></div>
+          <div class="fr"><span class="fr-k">난이도</span><span class="fr-v">4 / 5 · 어려운 편</span></div>
+          <div class="fr"><span class="fr-k">플레이</span><span class="fr-v">셀프 플레이</span></div>
+        </div>
+
+        <div class="wx">
+          <span class="wx-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2.5v9M12 2.5a8 8 0 0 1 8 8H4a8 8 0 0 1 8-8z" fill="none" stroke="#6B7F86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11.5v6a2 2 0 0 0 4 0" fill="none" stroke="#6B7F86" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <div class="wx-txt"><span class="wx-k">1/12 (화) 미조베 CC · 가고시마 날씨</span><span class="wx-v">아직 <b>10일 예보 범위 밖</b> · 1/11 밤 비 소식 있어 <b>우천 대비 권장</b></span></div>
+        </div>
+
+        <div class="box gold">
+          <div class="bx-head"><span class="b b-gold">시그니처 홀</span><span class="bx-note">OUT 7번 파3 · 177/153Y</span></div>
+          <div class="art-pair">
+            <div class="art-cell">
+              <figure class="art">
+                <svg viewBox="0 0 168 190" role="img" aria-label="미조베 OUT 7번 홀 평면 개념도 — 티에서 연못을 넘겨 그린으로">
+                  <defs>
+                    <linearGradient id="m-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86B4B8"/><stop offset="1" stop-color="#3F6F7A"/></linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="168" height="190" fill="#F1F5EF"/>
+                  <rect x="0" y="0" width="168" height="190" fill="none"/>
+                  <!-- 러프 라인 -->
+                  <path d="M20 186 C14 150 18 118 26 98 C30 80 34 56 44 40 C54 24 66 16 84 16 C102 16 114 24 124 40 C134 56 138 80 142 98 C150 118 154 150 148 186 Z" fill="#C9E3C0"/>
+                  <!-- 연못 -->
+                  <ellipse cx="84" cy="102" rx="56" ry="26" fill="url(#m-water)"/>
+                  <g stroke="#DCEBEA" stroke-width="1.2" stroke-linecap="round" opacity=".7"><path d="M28 116 q6 -3 12 0 t12 0 t12 0"/><path d="M40 125 q6 -3 12 0 t12 0"/></g>
+                  <text x="92" y="108" text-anchor="middle" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#F4FAFA">연못</text>
+                  <!-- 그린 -->
+                  <ellipse cx="84" cy="48" rx="36" ry="21" fill="#BFE0B4" stroke="#2F7A55" stroke-width="1.6"/>
+                  <line x1="84" y1="24" x2="84" y2="50" stroke="#1B4D3E" stroke-width="2.4"/>
+                  <polygon points="84,24 101,30 84,36" fill="#C59B42"/>
+                  <!-- 벙커 -->
+                  <ellipse cx="34" cy="62" rx="11" ry="5" fill="#F3E4BE" stroke="#C59B42" stroke-width="1.2"/>
+                  <ellipse cx="136" cy="62" rx="11" ry="5" fill="#F3E4BE" stroke="#C59B42" stroke-width="1.2"/>
+                  <!-- 티 -->
+                  <circle cx="84" cy="172" r="6.5" fill="#FFFFFF" stroke="#1B4D3E" stroke-width="1.8"/>
+                  <!-- 탄도 (연못 글자 자리는 비워 둠) -->
+                  <path d="M84 164 L84 129" fill="none" stroke="#C59B42" stroke-width="2.6" stroke-dasharray="1 7" stroke-linecap="round"/>
+                  <path d="M84 84 L84 66" fill="none" stroke="#C59B42" stroke-width="2.6" stroke-dasharray="1 7" stroke-linecap="round"/>
+                  <!-- 홀 번호 -->
+                  <rect x="6" y="6" width="40" height="28" rx="8" fill="#1B4D3E"/>
+                  <text x="26" y="26.5" text-anchor="middle" font-family="Hahmlet,Georgia,serif" font-size="19" font-weight="800" fill="#E6C87A">7</text>
+                  <text x="130" y="180" text-anchor="middle" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#2A5A45">티</text>
+                </svg>
+              </figure>
+              <div class="art-cap"><b>OUT 7번</b> 파3 177/153Y — 연못 너머 그린</div>
+            </div>
+            <div class="art-cell">
+              <figure class="art">
+                <svg viewBox="0 0 168 190" role="img" aria-label="미조베 18번 홀 평면 개념도 — 큰 연못과 다리를 끼고 내려오는 마무리 홀">
+                  <rect x="0" y="0" width="168" height="190" fill="#F1F5EF"/>
+                  <!-- 페어웨이 -->
+                  <path d="M118 186 C116 166 108 148 104 132 C100 116 100 96 104 80 C108 66 112 58 112 48 L142 52 C146 80 142 106 144 130 C146 152 150 170 148 186 Z" fill="#86C28E"/>
+                  <!-- 큰 연못 -->
+                  <path d="M12 70 C2 100 12 150 46 170 C72 184 98 176 100 152 C101 134 86 126 78 108 C70 90 58 64 36 60 C24 58 15 62 12 70 Z" fill="url(#m-water)"/>
+                  <g stroke="#DCEBEA" stroke-width="1.2" stroke-linecap="round" opacity=".7"><path d="M22 143 q6 -3 12 0 t12 0 t12 0"/><path d="M30 153 q6 -3 12 0 t12 0"/></g>
+                  <!-- 다리 -->
+                  <rect x="26" y="103" width="78" height="13" rx="3" fill="#D9C08A" stroke="#8A6B2A" stroke-width="1.4"/>
+                  <path d="M34 103v13M42 103v13M50 103v13M58 103v13M66 103v13M74 103v13M82 103v13M90 103v13M98 103v13" stroke="#8A6B2A" stroke-width="1" opacity=".6"/>
+                  <!-- 그린 -->
+                  <ellipse cx="126" cy="46" rx="28" ry="18" fill="#BFE0B4" stroke="#2F7A55" stroke-width="1.6"/>
+                  <line x1="126" y1="24" x2="126" y2="48" stroke="#1B4D3E" stroke-width="2.4"/>
+                  <polygon points="126,24 142,29 126,34" fill="#C59B42"/>
+                  <!-- 벙커 -->
+                  <ellipse cx="92" cy="66" rx="9" ry="4.4" fill="#F3E4BE" stroke="#C59B42" stroke-width="1.2"/>
+                  <ellipse cx="154" cy="62" rx="8" ry="4" fill="#F3E4BE" stroke="#C59B42" stroke-width="1.2"/>
+                  <!-- 티 -->
+                  <circle cx="132" cy="163" r="6.5" fill="#FFFFFF" stroke="#1B4D3E" stroke-width="1.8"/>
+                  <!-- 탄도 -->
+                  <path d="M131 154 C124 128 122 104 124 66" fill="none" stroke="#C59B42" stroke-width="2.6" stroke-dasharray="1 7" stroke-linecap="round"/>
+                  <text x="56" y="92" text-anchor="middle" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#F4FAFA">연못</text>
+                  <text x="60" y="133" text-anchor="middle" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#F4FAFA">다리</text>
+                  <rect x="10" y="10" width="50" height="30" rx="9" fill="#1B4D3E"/>
+                  <text x="35" y="32" text-anchor="middle" font-family="Hahmlet,Georgia,serif" font-size="20" font-weight="800" fill="#E6C87A">18</text>
+                  <text x="132" y="186" text-anchor="middle" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#2A5A45">티</text>
+                </svg>
+              </figure>
+              <div class="art-cap"><b>18번</b> 큰 연못과 다리를 끼고 내려오는 마무리 홀</div>
+            </div>
+          </div>
+          <div class="hole-t" style="margin-top:6px;font-size:1.1em">연못 너머 그린 — 클럽 선택이 핵심</div>
+          <ul class="li" style="margin-top:4px">
+            <li>그린 앞 연못 · 좌우 벙커 주의</li>
+            <li><b>18번</b> 큰 연못과 다리를 끼고 내려오는 마무리 홀</li>
+          </ul>
+          <div class="fine">큰 연못 4곳이 전략적으로 배치 · 페어웨이 길고 좁음 · 거리·지형을 단순화한 공략 개념도입니다.</div>
+        </div>
+
+        <h3>라운딩 순서</h3>
+        <div class="step">
+          <div class="tm">07:30</div>
+          <div class="st-b"><span class="st-t">호텔 출발</span><span class="st-s">06:30 조식 · 약 55분</span></div>
+        </div>
+        <div class="step">
+          <div class="tm">08:24</div>
+          <div class="st-b"><span class="st-t">도착 → 08:40 접수</span><span class="st-s">예약 30분 전까지 접수</span></div>
+        </div>
+        <div class="step">
+          <div class="tm">09:10 / 09:17</div>
+          <div class="st-b"><span class="st-t">티오프 (1조 / 2조)</span><span class="st-s">아침 9~10℃ 예상 · 우천 대비</span></div>
+        </div>
+        <div class="step">
+          <div class="tm">9홀 후</div>
+          <div class="st-b"><span class="st-t">점심 휴식 (원칙)</span><span class="st-s">스루 여부 확인 중</span></div>
+        </div>
+        <div class="step">
+          <div class="tm">15:00</div>
+          <div class="st-b"><span class="st-t">하이에이스 픽업</span><span class="st-s">공항 약 12분 · 15:10~15:20</span></div>
+        </div>
+        <div class="step">
+          <div class="tm">17:30</div>
+          <div class="st-b"><span class="st-t">KE2180 출발</span><span class="st-s">19:10 인천 T2</span></div>
+        </div>
+
+        <div class="box" style="margin-top:8px">
+          <h3 class="inbox" style="margin-bottom:6px">주요 홀 한눈에</h3>
+          <div class="holes">
+            <div><b>4번</b> 파4 · 가장 어려운 홀</div>
+            <div><b>17번</b> 파5 · 최장 홀 572Y</div>
+            <div><b>13번</b> 파4 · 큰 연못 왼쪽</div>
+            <div><b>9번</b> 파4 · 왼쪽 연못</div>
+            <div><b>16번</b> 파3 · 긴 파3</div>
+            <div><b>14번</b> 파5 · 왼쪽 도그렉</div>
+          </div>
+          <div class="fine">5인승 리모컨+GPS 카트 · 페어웨이 진입 불가 · 외국어 가능 직원 없음 → 번역 앱 준비</div>
+        </div>
+
+        <div class="note"><b>꼭 기억</b> — <b>08:40까지 접수</b>(예약 시간 30분 전). 스루플레이 가능 여부와 2조 종료 시각은 확인 중이며, 진행이 길어질 수 있으니 후반 홀 시간 관리를 부탁드립니다.</div>
+
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>10 / 14</b></div>
+      </div>
+    </article>
+
+    <!-- ══════════ 11 미조베 점심 · 온천 · 귀국 ══════════ -->
+    <article class="card" id="c11">
+      <div class="cin">
+        <header class="ch">
+          <div class="eb">DAY 4 · 1/12 (화) · 미조베 CC</div>
+          <h2>미조베 점심 · 온천 · 공항으로</h2>
+        </header>
+
+        <div class="box">
+          <div class="bx-head"><h3 class="inbox">점심 · 애프터 메뉴</h3><span class="b b-gold">점심 9:30~14:30 · 애프터 14:30~16:30</span></div>
+          <div class="bx-sub" style="margin-top:3px">라스트오더 16:00 · 공식 1월 메뉴 기준 (미소버터라멘은 세전 1,380엔)</div>
+          <div class="menu" style="margin-top:4px">
+            <div class="m">
+              <div class="m-l"><div class="m-n">겨울 한정 미소버터라멘 <span class="tag">겨울 한정</span></div><div class="m-d">밥 포함 · 버터·고추기름 취향껏</div></div>
+              <div class="m-p">1,380엔<small>세금 포함 1,518엔</small></div>
+            </div>
+            <div class="m">
+              <div class="m-l"><div class="m-n">흑돼지 로스 돈카츠</div><div class="m-d">"가고시마에서 꼭!" 클럽 대표 메뉴 · 10분 정도</div></div>
+              <div class="m-p">2,068엔</div>
+            </div>
+            <div class="m">
+              <div class="m-l"><div class="m-n">흑돼지 미소구이</div><div class="m-d">10분 정도 소요</div></div>
+              <div class="m-p">2,068엔</div>
+            </div>
+            <div class="m">
+              <div class="m-l"><div class="m-n">가고시마 흑우 철판 스테이크</div><div class="m-d">사로인 100g · 밥·미소시루·샐러드 포함</div></div>
+              <div class="m-p">4,180엔</div>
+            </div>
+            <div class="m">
+              <div class="m-l"><div class="m-n">장어덮밥 (우나주) · 돈카츠 카레</div></div>
+              <div class="m-p">2,970 · 1,760엔</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box sage">
+          <div class="bx-head"><h3 class="inbox">온천 대욕장</h3><span class="b b-sage">15:00 전에 완료</span></div>
+          <ul class="li" style="margin-top:4px">
+            <li><b>천연온천 대욕장</b> · <b>남성 사우나 있음</b> · 노천 없음</li>
+            <li>파우더룸 있음</li>
+            <li>1/12 송영(하이에이스)은 <b>현금 결제</b></li>
+          </ul>
+        </div>
+
+        <div class="box gold">
+          <div class="bx-head"><h3 class="inbox">귀국 동선</h3><span class="b b-gold">15:00 픽업</span></div>
+          <div class="tl" style="margin-top:4px">
+            <div class="r"><span class="tm">13:30~14:00</span><span class="tx">스루 시 종료 → 늦은 점심·애프터 <span class="fine">(확인 중)</span></span></div>
+            <div class="r"><span class="tm">15:00</span><span class="tx">하이에이스 픽업</span></div>
+            <div class="r"><span class="tm">15:10~15:20</span><span class="tx">가고시마 공항 도착 (약 12분)</span></div>
+            <div class="r"><span class="tm">17:30</span><span class="tx">KE2180 출발 → <b>19:10 인천 T2</b></span></div>
+          </div>
+        </div>
+
+        <div class="note"><b>스루플레이 확인 중</b> — 원칙은 9홀 후 점심 휴식입니다. 스루가 가능하면 13:30~14:00 종료 후 늦은 점심이나 공항 식사로 이어가고, 그렇지 않으면 점심 후 15:00 픽업에 맞춥니다. 공항 체크인 시간은 충분합니다.</div>
+
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>11 / 14</b></div>
+      </div>
+    </article>
+
+    <!-- ══════════ 12 비용 ══════════ -->
+    <article class="card" id="c12">
+      <div class="cin">
+        <header class="ch">
+          <div class="eb">COST · 비용 요약</div>
+          <h2>1인 비용 요약 · 100엔 = 835원 기준</h2>
+        </header>
+
+        <div class="prepay">
+          <div class="pp-top">
+            <span class="pp-badge">선입금 완료</span>
+            <span class="pp-8">8명 합계 800만 원</span>
+          </div>
+          <div class="pp-k">여행 경비</div>
+          <div class="pp-big">1인 100만 원</div>
+          <div class="pp-total">항공권 463,600원은 <b>결제 완료</b> (별도)</div>
+          <div class="pp-sub"><b>1/10(일) 자유 관광 일정이 아직 확정되지 않아</b> 우선 100만 원씩만 받아 둔 상태입니다.</div>
+
+          <div class="pp-calc">
+            <div class="pp-line">
+              <span class="k">1인 총 예상</span>
+              <span class="v">약 108만~117만 원</span>
+            </div>
+            <div class="pp-note">현지 확정 891,362원 + 식사·1/10 일정 <span class="nw">18.8~27.6만 원</span> (항공 제외)</div>
+            <div class="pp-line key">
+              <span class="k">부족분 예상 <em>(쇼핑비 별도)</em></span>
+              <span class="v">약 8만~17만 원</span>
+            </div>
+          </div>
+
+          <div class="pp-lack">
+            <div class="a">부족분은 <b>현지 / 귀국 후 추가 각출!</b></div>
+            <div class="s">현지 확정 + 자유 일정·식사·쇼핑 실비 기준 · 영수증 투명 정산</div>
+          </div>
+        </div>
+
+        <div class="box costbox">
+          <div class="cr">
+            <div class="cr-l">항공권 왕복 <span class="pill done">결제 완료</span></div>
+            <div class="cr-v"><span class="jpy">—</span><span class="krw">463,600원</span></div>
+          </div>
+          <div class="cr">
+            <div class="cr-l">호텔 3박 3객실 <span class="pill">카드</span></div>
+            <div class="cr-v"><span class="jpy">75,909엔</span><span class="krw">633,840원</span></div>
+          </div>
+          <div class="cr">
+            <div class="cr-l">라운딩 2회</div>
+            <div class="cr-v"><span class="jpy">24,580엔</span><span class="krw">205,243원</span></div>
+          </div>
+          <div class="cr">
+            <div class="cr-l">송영 하이에이스 <span class="pill">현금</span></div>
+            <div class="cr-v"><span class="jpy">4,761엔</span><span class="krw">39,754원</span></div>
+          </div>
+          <div class="cr">
+            <div class="cr-l">공항 리무진 버스 <span class="pill">현금</span></div>
+            <div class="cr-v"><span class="jpy">1,500엔</span><span class="krw">12,525원</span></div>
+          </div>
+
+          <div class="total">
+            <div class="tot-l">현지 확정 소계 (1인) <span>항공권 별도</span></div>
+            <div class="tot-v"><span class="jpy">106,750엔</span><span class="krw">약 891,362원</span></div>
+          </div>
+
+          <div class="cr" style="border-top:0;padding-top:8px">
+            <div class="cr-l">현지 각출 예상</div>
+            <div class="cr-s">식사 · 커피·간식 · 1/10 교통·입장</div>
+            <div class="cr-v col"><span class="jpy">22,500~33,000엔</span><span class="krw">약 18.8만~27.6만 원</span></div>
+          </div>
+        </div>
+
+        <div class="fine" style="margin:2px 2px 0">
+          호텔 419,666 + 187,603 = 607,269엔 ÷ 8 (조식·도시세 포함) · 송영 28,090 + 10,000 = 38,090엔 ÷ 8 · 라운딩 난고쿠 16,500 + 미조베 8,080엔 · 각출 = 식사 15,000~19,500 + 커피·간식 5,000~7,000 + 1/10 교통·입장 2,500~6,500엔
+        </div>
+
+        <div class="sum">
+          <div class="sum-k">1인 총 예상 (항공 제외)</div>
+          <div class="sum-v">약 108만 ~ 117만 원</div>
+          <div class="sum-s">약 129,250~139,750엔</div>
+          <div class="sum-h">항공 포함 <b>약 154만 ~ 163만 원</b></div>
+        </div>
+
+        <h3>환전 가이드 · 1인 기본 현금</h3>
+        <div class="box gold">
+          <div class="cash-k">호텔·라운딩 카드 결제 시<span>기본으로 챙길 현금</span></div>
+          <div class="cash-v">35,000~40,000엔</div>
+          <div class="inset">라운딩도 현금이면 <b>60,000엔</b> — 난고쿠 16,500 + 미조베 8,080엔을 더해</div>
+          <ul class="li" style="margin-top:6px">
+            <li><b>1,000엔권</b>을 넉넉히 준비하세요</li>
+            <li>공항 리무진 권매기 <b>카드·현금 OK</b></li>
+            <li><b>Suica/PASMO 사용 불가</b></li>
+            <li>송영 하이에이스 <b>현금</b> · 호텔·라운딩 <b>카드</b></li>
+            <li>여행자보험은 <b>별도</b></li>
+          </ul>
+          <div class="fine" style="margin-top:6px">실제 환율과 메뉴 선택에 따라 소폭 달라질 수 있습니다.</div>
+        </div>
+
+        <div class="mini" style="margin-top:10px"><b>여행자 보험</b>: 1월 4일(월)~5일(화) 가입 예정 <b style="white-space:nowrap">(별도 안내 예정)</b></div>
+
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>12 / 14</b></div>
+      </div>
+    </article>
+
+    <!-- ══════════ 13 체크리스트 · 날씨 준비물 ══════════ -->
+    <article class="card" id="c13">
+      <div class="cin">
+        <header class="ch">
+          <div class="eb">BEFORE YOU GO · 처음 방문 체크리스트</div>
+          <h2>복장 · 방한 · 수하물 · 날씨 준비물</h2>
+        </header>
+
+        <div class="chk">
+          <h4><span class="no">1</span>클럽하우스 복장 <em>(10~5월)</em></h4>
+          <ul class="li">
+            <li><b>재킷·블레이저 착용 원칙</b> — 패딩·점퍼만 입고 입·퇴장 불가</li>
+            <li>블루종·T셔츠·슬리퍼·샌들·청바지·카고팬츠 불가</li>
+            <li>깃·소매 있는 셔츠, 밑단은 바지 안으로 · <b>모자 착용</b></li>
+            <li><b>메탈 스파이크 불가</b> — 소프트 스파이크·스파이크리스</li>
+          </ul>
+        </div>
+
+        <div class="chk">
+          <h4><span class="no">2</span>날씨 &amp; 방한 <em>2027-01-02 17:17 예보</em></h4>
+          <div class="wxgrid">
+            <div class="wxr"><b>1/9 (토)</b><span>대체로 맑음 · 2~10℃ · 강수 0% · 바람 약함</span></div>
+            <div class="wxr"><b>1/10 (일)</b><span>구름 조금 · 4~13℃ · 강수 0% · 바람 약함 · 여행 최적</span></div>
+            <div class="wxr"><b>1/11 (월)</b><span>낮 흐림(라운딩 시간대 강수 0%) · 아침 10℃ → 낮 14~16℃ · 밤 22시 이후 이슬비 30~53%</span></div>
+            <div class="wxr"><b>1/12 (화)</b><span>10일 예보 범위 밖 · 1/11 밤 비 소식 있어 우천 대비 권장</span></div>
+          </div>
+          <ul class="li">
+            <li>1월 평년 <b>평균 8.9℃ · 최고 13.1℃ · 최저 4.9℃</b></li>
+            <li>경량 패딩·방풍 자켓·넥워머·귀마개·방한 장갑</li>
+            <li><b>핫팩 2~3개</b> · 낮에는 벗을 수 있게 레이어드</li>
+          </ul>
+        </div>
+
+        <div class="chk">
+          <h4><span class="no">3</span>날씨 맞춤 준비물</h4>
+          <div class="prep">
+            <div class="prep-i"><b>겹쳐 입기</b><span>기능성 이너 + 니트/플리스 + <strong>경량 패딩 조끼·바람막이</strong> <em>(낮 13~16℃라 두꺼운 패딩은 더울 수 있음)</em></span></div>
+            <div class="prep-i"><b>새벽·아침 방한</b><span>넥워머 · 귀마개 · 핫팩(붙이는/손난로)</span></div>
+            <div class="prep-i"><b>1/11 밤~1/12 우천 대비</b><span>접이식 우산 · 방수 바람막이 · 여분 골프장갑(2장) · 방수/여분 양말 · 골프화 커버</span></div>
+            <div class="prep-i"><b>바람·화산재 대비</b><span>선글라스 · 립밤 · 보습제</span></div>
+          </div>
+        </div>
+
+        <div class="chk">
+          <h4><span class="no">4</span>수하물 · 챙길 것</h4>
+          <ul class="li">
+            <li>골프백+일반 가방 합 <b>23kg 이하 무료</b>(위탁 1개) · 기내 10kg</li>
+            <li>23~32kg 50,000원 · 32kg 초과 70,000원 · 일행 합산 불가</li>
+            <li>골프채 기내 반입 불가 · 골프백 세 변 합 292cm 이하</li>
+            <li><b>보조배터리는 기내 가방</b> · 여분 양말·손수건·보습제<br>작은 우산·번역 앱·1,000엔권 준비</li>
+            <li><b>여행자 보험</b> — 1월 4일(월)~5일(화) 가입 예정 (별도 안내 예정)</li>
+          </ul>
+        </div>
+
+        <div class="chk">
+          <h4><span class="no">5</span>매너 · 에티켓</h4>
+          <ul class="li">
+            <li>카트 주행 중 손잡이 잡기 · 정차 시 파킹 브레이크 · 페어웨이 진입 금지</li>
+            <li>앞팀 거리 확인 후 샷 · 넘어가면 <b>"Fore!"</b></li>
+            <li>벙커 레이크 · 그린 피치마크 즉시 보수 · 식당에서 모자 벗기</li>
+            <li>외부 음식·음료 반입 금지 · <b>팁 문화 없음</b> · 소지품 두고 내리지 않기</li>
+          </ul>
+        </div>
+
+        <div class="note"><b>호텔 안 편의점·매점 없음</b> → 간식·생수·안주는 중앙역이나 근처에서 미리 구매 · <b>1/12 미조베 08:40 접수 마감</b></div>
+
+        <div class="wattr">
+          <span>날씨 출처 · Apple Weather (2027-01-02 17:17 기준)</span>
+          <!-- Apple WeatherKit attribution mark: &#xF8FF; Weather -->
+          <a class="wlink" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener" aria-label="Apple Weather 데이터 출처" title="&#xF8FF; Weather">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.8 0-2.06-.92-3.39-.9-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.28-1.27 3.13-2.52.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.73-4.13zM14.44 4.9c.71-.86 1.19-2.06 1.06-3.25-1.02.04-2.26.68-2.99 1.54-.66.76-1.23 1.98-1.08 3.15 1.14.09 2.3-.58 3.01-1.44z" fill="currentColor"/></svg>
+            <span>Weather</span>
+          </a>
+        </div>
+
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>13 / 14</b></div>
+      </div>
+    </article>
+
+    <!-- ══════════ 14 가고시마 한눈에 알기 ══════════ -->
+    <article class="card" id="c14">
+      <div class="cin">
+        <header class="ch">
+          <div class="eb">KAGOSHIMA · 가고시마 한눈에 알기</div>
+          <h2>동양의 나폴리, 가고시마</h2>
+        </header>
+
+        <figure class="kx-hero">
+          <svg viewBox="0 0 360 132" role="img" aria-label="사쿠라지마 화산과 긴코만, 야자수가 어우러진 가고시마 풍경 삽화">
+            <defs>
+              <linearGradient id="k-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFCF6"/><stop offset="1" stop-color="#D6E9EA"/></linearGradient>
+              <linearGradient id="k-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86B4B8"/><stop offset="1" stop-color="#3F6F7A"/></linearGradient>
+              <linearGradient id="k-vol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7F86"/><stop offset="1" stop-color="#3A4E57"/></linearGradient>
+            </defs>
+            <rect x="0" y="0" width="360" height="132" fill="url(#k-sky)"/>
+            <circle cx="286" cy="36" r="24" fill="#F3D27A" opacity=".95"/>
+            <circle cx="286" cy="36" r="33" fill="none" stroke="#E6C87A" stroke-width="1.3" opacity=".7"/>
+            <!-- 사쿠라지마 -->
+            <path d="M96 96 L154 34 Q162 24 172 24 Q182 24 190 34 L246 96 Z" fill="url(#k-vol)"/>
+            <path d="M154 34 Q162 24 172 24 Q182 24 190 34 L181 42 Q172 32 163 42 Z" fill="#4C636C"/>
+            <path d="M178 22 q9 -12 24 -9 q12 2 16 -9 q4 -9 17 -6" fill="none" stroke="#FAF6E6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M190 14 q6 -7 13 -5" fill="none" stroke="#FAF6E6" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+            <!-- 바다 -->
+            <rect x="0" y="96" width="360" height="36" fill="url(#k-sea)"/>
+            <g stroke="#DCEBEA" stroke-width="1.3" stroke-linecap="round" opacity=".6">
+              <path d="M16 108 q7 -3 14 0 t14 0 t14 0 t14 0"/>
+              <path d="M110 114 q7 -3 14 0 t14 0 t14 0 t14 0 t14 0"/>
+              <path d="M220 108 q7 -3 14 0 t14 0 t14 0 t14 0"/>
+              <path d="M40 122 q7 -3 14 0 t14 0 t14 0 t14 0 t14 0 t14 0"/>
+            </g>
+            <!-- 야자수 (왼쪽) -->
+            <g stroke="#2A5A45" fill="none" stroke-width="2.4" stroke-linecap="round">
+              <path d="M28 112 C30 96 32 84 36 72"/>
+              <path d="M36 72 q-12 -8 -22 -2"/>
+              <path d="M36 72 q-4 -14 -16 -16"/>
+              <path d="M36 72 q10 -10 20 -4"/>
+              <path d="M36 72 q12 -2 18 8"/>
+              <path d="M36 72 q-10 0 -14 10"/>
+            </g>
+            <!-- 야자수 (오른쪽) -->
+            <g stroke="#2A5A45" fill="none" stroke-width="2.2" stroke-linecap="round">
+              <path d="M332 112 C330 100 329 90 327 80"/>
+              <path d="M327 80 q-10 -7 -18 -2"/>
+              <path d="M327 80 q-3 -12 -13 -14"/>
+              <path d="M327 80 q9 -9 17 -4"/>
+              <path d="M327 80 q10 -2 15 7"/>
+            </g>
+            <!-- 페리 -->
+            <g>
+              <path d="M196 103 h26 l-4 7 h-18 z" fill="#F4F8F4" stroke="#1B4D3E" stroke-width="1.2"/>
+              <rect x="203" y="97" width="12" height="6" fill="#F4F8F4" stroke="#1B4D3E" stroke-width="1.2"/>
+              <path d="M206 92 v5" stroke="#1B4D3E" stroke-width="1.4"/>
+              <path d="M186 113 q8 -3 16 0 t16 0 t16 0" fill="none" stroke="#E8F4F4" stroke-width="1.3" opacity=".7"/>
+            </g>
+          </svg>
+        </figure>
+
+        <div class="kx-lead">규슈 최남단, 온화한 겨울 날씨와 <b>야자수·바다·활화산</b>이 어우러진 도시 — 그래서 <b>'동양의 나폴리'</b>라 불립니다.</div>
+
+        <div class="box gold">
+          <div class="kx-item">
+            <span class="kx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 19 L10 8 Q11 6.5 12 8 L19 19 Z" fill="none" stroke="#2A5A45" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 6 q2 -3 4.5 -2.5 q2.5 .5 3 -2" fill="none" stroke="#C59B42" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div class="kx-body">
+              <div class="kx-t">사쿠라지마 <span style="font-weight:700;color:var(--mut);font-size:.86em">桜島</span></div>
+              <div class="kx-s">가고시마를 대표하는 <b>살아 있는 활화산</b> — 시내·쉐라톤 호텔·난고쿠 16번 홀, 어디서나 마주하는 장관. <b>페리로 약 15분!</b></div>
+            </div>
+          </div>
+        </div>
+
+        <h3>3대 명물 미식</h3>
+        <div class="box">
+          <ul class="kx-list">
+            <li><b>가고시마 흑돼지(쿠로부타)</b> — 샤부샤부 · 돈카츠</li>
+            <li><b>사츠마아게</b> — 달큰한 수제 어묵</li>
+            <li><b>가고시마 흑우 · 고구마 소주(이모쇼추)</b></li>
+          </ul>
+          <div class="inset" style="margin-top:6px">그 외 별미 — <b>시로쿠마</b> 빙수 · <b>케이한</b>(닭고기 밥)</div>
+        </div>
+
+        <h3>온천 &amp; 체험</h3>
+        <div class="box sage">
+          <ul class="kx-list">
+            <li>일본 최남단 온천 명소 — <b>이부스키 천연 모래찜질</b></li>
+            <li>시내 곳곳 <b>천연 온천</b></li>
+          </ul>
+        </div>
+
+        <h3>역사 · 문화 포인트</h3>
+        <div class="box">
+          <ul class="kx-list">
+            <li>일본 근대화, <b>메이지 유신의 출발점</b> — <b>사이고 다카모리</b>의 고향</li>
+            <li>시마즈 가문 정원 <b>센간엔</b> (세계문화유산 연계)</li>
+          </ul>
+        </div>
+
+        <div class="kx-tip">
+          <span class="kx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="7" cy="14" r="3.2" fill="none" stroke="#8A6B2A" stroke-width="1.8"/><circle cx="17" cy="14" r="3.2" fill="none" stroke="#8A6B2A" stroke-width="1.8"/><path d="M10.2 14h3.6M4 10.5l3-2M20 10.5l-3-2" fill="none" stroke="#8A6B2A" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div class="kx-body">
+            <div class="kx-t">꿀팁</div>
+            <div class="kx-s" style="color:#2C3A33">화산재가 날릴 때가 있어요 — <b>선글라스 · 안약</b>을 가볍게 챙기면 유용!</div>
+          </div>
+        </div>
+
+        <div class="cfoot"><span>2027 가고시마 겨울 라운딩 · 예정 · 참고용 안내</span><b>14 / 14</b></div>
+      </div>
+    </article>
+
+  </main>
+
+  <div class="scroll-fade" id="scrollFade" aria-hidden="true"></div>
+  <div class="hint-wrap" id="hintWrap">
+    <button class="scroll-hint" id="scrollHint" type="button" aria-label="아래로 내려 더 보기"><span class="ar" aria-hidden="true">▼</span> 아래로 내려 더 보기</button>
+  </div>
+
+  <footer class="bottom">
+    <nav class="chips" id="chips" aria-label="목차 바로가기"></nav>
+    <div class="nav">
+      <button class="arrow" id="prevBtn" type="button" aria-label="이전 장">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>이전</span>
+      </button>
+      <button class="arrow" id="nextBtn" type="button" aria-label="다음 장">
+        <span>다음</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var N = 14;
+  var PDF = /[?&]pdf=1/.test(location.search);
+
+  var SECLABEL = [
+    '표지', '전체 일정', 'Day 1 · 출발', 'Day 1 · 저녁', '호텔 ①', '호텔 ②',
+    'Day 2 · 자유', 'Day 3 · 난고쿠', 'Day 3 · 저녁', 'Day 4 · 미조베', 'Day 4 · 귀국',
+    '비용', '체크리스트', '가고시마 한눈에'
+  ];
+
+  var SECTIONS = [
+    {label:'표지', page:0},
+    {label:'전체', page:1},
+    {label:'Day1', page:2},
+    {label:'호텔', page:4},
+    {label:'Day2', page:6},
+    {label:'난고쿠', page:7},
+    {label:'미조베', page:9},
+    {label:'비용', page:11},
+    {label:'체크', page:12},
+    {label:'가고시마', page:13}
+  ];
+
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+
+  var deck = document.getElementById('deck');
+  var cards = Array.prototype.slice.call(deck.querySelectorAll('.card'));
+  var secLabel = document.getElementById('secLabel');
+  var curNo = document.getElementById('curNo');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var chipsEl = document.getElementById('chips');
+  var fsNorm = document.getElementById('fsNorm');
+  var fsPlus = document.getElementById('fsPlus');
+  var appEl = document.getElementById('app');
+  var footerEl = document.querySelector('.bottom');
+  var hintWrap = document.getElementById('hintWrap');
+  var scrollHint = document.getElementById('scrollHint');
+  var scrollFade = document.getElementById('scrollFade');
+
+  var cur = 0;
+
+  /* ── PDF 내보내기 모드 ── */
+  if (PDF){
+    document.documentElement.classList.add('pdf');
+    document.documentElement.removeAttribute('data-fs');
+    return;
+  }
+
+  /* ── 글자 크기 토글 (가 / 가+) ── */
+  function setFs(plus, save){
+    if (plus) document.documentElement.setAttribute('data-fs', 'plus');
+    else document.documentElement.removeAttribute('data-fs');
+    fsNorm.setAttribute('aria-pressed', String(!plus));
+    fsPlus.setAttribute('aria-pressed', String(plus));
+    if (save){ try { sessionStorage.setItem('kagoshima_big_fs', plus ? '+' : 'n'); } catch (e) {} }
+    requestAnimationFrame(updateScrollHint);
+  }
+
+  /* ── 세로 스크롤 안내 (더 보기 배지 · 하단 페이드) ── */
+  function syncBottom(){
+    if (footerEl && appEl) appEl.style.setProperty('--bot-h', footerEl.offsetHeight + 'px');
+  }
+  function updateScrollHint(){
+    var c = cards[cur];
+    if (!c || !hintWrap) return;
+    var remain = c.scrollHeight - c.scrollTop - c.clientHeight;
+    var more = remain > 16;
+    if (more){
+      hintWrap.classList.add('on');
+      scrollFade.classList.add('on');
+    } else {
+      hintWrap.classList.remove('on');
+      scrollFade.classList.remove('on');
+    }
+    scrollFade.style.visibility = c.classList.contains('cover') ? 'hidden' : '';
+  }
+  Array.prototype.forEach.call(cards, function(c){
+    c.addEventListener('scroll', updateScrollHint, {passive: true});
+  });
+  scrollHint.addEventListener('click', function(){
+    var c = cards[cur];
+    if (!c) return;
+    var step = c.clientHeight * 0.72;
+    try { c.scrollBy({top: step, behavior: 'smooth'}); }
+    catch (e) { c.scrollTop += step; }
+  });
+  fsNorm.addEventListener('click', function(){ setFs(false, true); });
+  fsPlus.addEventListener('click', function(){ setFs(true, true); });
+
+  /* ── 목차 칩 ── */
+  var chipEls = SECTIONS.map(function(s){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = s.label;
+    b.setAttribute('aria-label', s.label + ' 장으로 바로가기');
+    b.addEventListener('click', function(){ goTo(s.page); });
+    chipsEl.appendChild(b);
+    return b;
+  });
+
+  function sectionOf(i){
+    var idx = 0;
+    for (var j = 0; j < SECTIONS.length; j++) if (SECTIONS[j].page <= i) idx = j;
+    return idx;
+  }
+  function centerChip(j){
+    var el = chipEls[j];
+    if (!el) return;
+    var left = el.offsetLeft - (chipsEl.clientWidth - el.offsetWidth) / 2;
+    left = Math.max(0, Math.min(chipsEl.scrollWidth - chipsEl.clientWidth, left));
+    if (chipsEl.scrollTo) chipsEl.scrollTo({left: left, behavior: 'smooth'});
+    else chipsEl.scrollLeft = left;
+  }
+
+  function setCurrent(i){
+    i = Math.max(0, Math.min(N - 1, i));
+    cur = i;
+    secLabel.textContent = SECLABEL[i];
+    curNo.textContent = pad(i + 1);
+    prevBtn.disabled = (i === 0);
+    nextBtn.disabled = (i === N - 1);
+    var sj = sectionOf(i);
+    for (var j = 0; j < chipEls.length; j++){
+      if (j === sj) chipEls[j].setAttribute('aria-current', 'true');
+      else chipEls[j].removeAttribute('aria-current');
+    }
+    centerChip(sj);
+    try { sessionStorage.setItem('kagoshima_big_page', String(i)); } catch (e) {}
+    updateScrollHint();
+  }
+
+  function goTo(i, instant){
+    i = Math.max(0, Math.min(N - 1, i));
+    var w = deck.clientWidth;
+    var far = Math.abs(i - cur) > 2;
+    var left = i * w;
+    try {
+      deck.scrollTo({left: left, behavior: (!instant && !far) ? 'smooth' : 'auto'});
+    } catch (e) { deck.scrollLeft = left; }
+    if (far || instant) setCurrent(i);
+  }
+
+  prevBtn.addEventListener('click', function(){ goTo(cur - 1); });
+  nextBtn.addEventListener('click', function(){ goTo(cur + 1); });
+
+  /* 표지 차례 → 해당 장으로 이동 */
+  Array.prototype.forEach.call(document.querySelectorAll('.toc-i'), function(btn){
+    btn.addEventListener('click', function(){
+      var p = parseInt(btn.getAttribute('data-page'), 10);
+      if (!isNaN(p)) goTo(p);
+    });
+  });
+
+  var ticking = false;
+  deck.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      var w = deck.clientWidth || 1;
+      var i = Math.round(deck.scrollLeft / w);
+      if (i < 0) i = 0; if (i > N - 1) i = N - 1;
+      if (i !== cur) setCurrent(i);
+    });
+  }, {passive: true});
+  deck.addEventListener('scrollend', function(){
+    var w = deck.clientWidth || 1;
+    var i = Math.round(deck.scrollLeft / w);
+    if (i < 0) i = 0; if (i > N - 1) i = N - 1;
+    if (i !== cur) setCurrent(i);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft'){ goTo(cur - 1); }
+    else if (e.key === 'ArrowRight'){ goTo(cur + 1); }
+    else if (e.key === 'Home'){ goTo(0, true); }
+    else if (e.key === 'End'){ goTo(N - 1, true); }
+  });
+
+  var resizeT = null;
+  function onResize(){
+    if (resizeT) clearTimeout(resizeT);
+    resizeT = setTimeout(function(){
+      resizeT = null;
+      deck.scrollLeft = cur * deck.clientWidth;
+      syncBottom();
+      updateScrollHint();
+    }, 80);
+  }
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
+  window.addEventListener('load', function(){ syncBottom(); updateScrollHint(); });
+  if (footerEl && window.ResizeObserver){
+    try { new ResizeObserver(syncBottom).observe(footerEl); } catch (e) {}
+  }
+
+  /* ── 시작 상태 복원 ── */
+  var start = 0;
+  try {
+    var s = parseInt(sessionStorage.getItem('kagoshima_big_page') || '0', 10);
+    if (!isNaN(s) && s >= 0 && s < N) start = s;
+    if (sessionStorage.getItem('kagoshima_big_fs') === '+') setFs(true, false);
+  } catch (e) {}
+  cur = start;
+  syncBottom();
+  setCurrent(start);
+  deck.scrollLeft = start * deck.clientWidth;
+  updateScrollHint();
+  requestAnimationFrame(function(){
+    deck.scrollLeft = start * deck.clientWidth;
+    syncBottom();
+    setCurrent(start);
+    updateScrollHint();
+  });
+  setTimeout(function(){ syncBottom(); updateScrollHint(); }, 120);
+})();
+</script>
+</body>
+</html>
