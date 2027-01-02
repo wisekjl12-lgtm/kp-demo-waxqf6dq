@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FAF6EC">
+<title>일본 소도시 힐링여행 2박 3일 · 루비투어</title>
+<meta name="description" content="많이 보지 않고 잘 쉬는 여행 — 일본 소도시 힐링여행 2박 3일, 다섯 도시를 한눈에 비교하는 공유용 모바일 책자.">
+<style>
+:root{
+  --fs: 18px;
+  --ivory:#FAF6EC;
+  --paper:#FFFDF8;
+  --sage-bg:#EDF3EC;
+  --sage:#D8E5DA;
+  --sage-line:#C4D5C8;
+  --green:#2C5647;
+  --green-d:#1F4337;
+  --green-l:#557565;
+  --gold:#AD8542;
+  --gold-d:#8A682D;
+  --gold-l:#E7D2A4;
+  --gold-bg:#F7EFD9;
+  --ink:#22342C;
+  --sub:#56665C;
+  --line:#E2DAC6;
+  --top: 54px;
+  --bottom: 66px;
+  --hint: 46px;
+  --radius: 18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html{height:100%}
+body{
+  margin:0;
+  height:100%;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Nanum Gothic",sans-serif;
+  font-size:var(--fs);
+  line-height:1.62;
+  letter-spacing:-.01em;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+button{font-family:inherit; font-size:inherit; line-height:inherit}
+img{max-width:100%}
+
+/* ── 상단 바 ── */
+.topbar{
+  position:fixed; top:0; left:0; right:0; height:var(--top); z-index:60;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:0 14px;
+  background:rgba(250,246,236,.94);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex; align-items:baseline; gap:7px; min-width:0; white-space:nowrap}
+.brand .b1{font-weight:900; color:var(--green-d); font-size:calc(var(--fs) - 1px); letter-spacing:-.02em}
+.brand .b2{font-weight:700; color:var(--sub); font-size:calc(var(--fs) - 3px)}
+.fontctl{display:flex; flex:0 0 auto; border:1.5px solid var(--green); border-radius:12px; overflow:hidden; background:var(--paper)}
+.fontctl button{
+  border:0; background:transparent; color:var(--green-d); font-weight:900;
+  font-size:calc(var(--fs) - 2px); line-height:1.1; padding:7px 11px; min-width:44px; min-height:40px;
+  cursor:pointer;
+}
+.fontctl button + button{border-left:1.5px solid var(--green)}
+.fontctl button[aria-pressed="true"]{background:var(--green); color:#FFFDF6}
+.progress{position:fixed; top:var(--top); left:0; right:0; height:3px; z-index:59; background:#E9E1CD}
+.progress i{display:block; height:100%; width:10%; background:linear-gradient(90deg,var(--green),var(--gold)); transition:width .28s ease}
+
+/* ── 페이지 넘김 컨테이너 ── */
+.book{
+  position:fixed; top:calc(var(--top) + 3px); left:0; right:0; bottom:calc(var(--bottom) + var(--hint));
+  display:flex; align-items:stretch;
+  overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch; scrollbar-width:none;
+}
+.book::-webkit-scrollbar{display:none}
+.page{
+  flex:0 0 100%; width:100%; height:100%;
+  overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  touch-action:pan-y;
+  scroll-snap-align:start; scroll-snap-stop:always;
+  padding:16px 16px 86px;
+  outline:none;
+}
+.page-inner{max-width:520px; margin:0 auto}
+
+/* ── 하단 내비 ── */
+.navbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:60; min-height:var(--bottom);
+  display:flex; align-items:center; gap:10px;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background:rgba(250,246,236,.96);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+}
+.navbtn{
+  flex:1 1 0; min-height:48px; border-radius:14px; border:1px solid var(--sage-line);
+  background:var(--sage-bg); color:var(--green-d); font-weight:900;
+  font-size:calc(var(--fs) - 1px); display:flex; align-items:center; justify-content:center; gap:6px;
+  cursor:pointer; user-select:none;
+}
+.navbtn.next{background:var(--green); border-color:var(--green); color:#FFFDF6}
+.navbtn:active{filter:brightness(.95)}
+.navbtn:disabled{opacity:.32; cursor:default}
+.count{flex:0 0 auto; min-width:66px; text-align:center; font-weight:900; font-size:calc(var(--fs) - 1px); color:var(--green-d); white-space:nowrap}
+.count span{color:var(--gold-d); font-weight:800}
+
+/* ── 아래로 더 보기 배지 ── */
+.scrollhint{
+  position:fixed; left:0; right:0; bottom:var(--bottom); height:var(--hint); z-index:57;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg, rgba(250,246,236,0) 0%, rgba(250,246,236,.96) 42%);
+  opacity:0; pointer-events:none; transition:opacity .18s ease;
+}
+.scrollhint.show{opacity:1; pointer-events:auto}
+.more-badge{
+  display:flex; align-items:center; gap:6px;
+  padding:7px 16px; border-radius:999px;
+  background:var(--paper); border:1.5px solid var(--gold); color:var(--green-d);
+  font-size:calc(var(--fs) - 3px); font-weight:900; letter-spacing:-.01em; white-space:nowrap;
+  box-shadow:0 5px 14px rgba(34,52,44,.16);
+  cursor:pointer;
+}
+.scrollhint.show .more-badge{animation:bob 1.5s ease-in-out infinite}
+.more-badge .ar{color:var(--gold-d); font-size:.95em}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+
+/* ── 공통 타이포 ── */
+.kicker{
+  display:inline-flex; align-items:center; gap:6px;
+  margin:0 0 8px; padding:4px 12px; border-radius:999px;
+  background:var(--gold-bg); color:var(--gold-d); border:1px solid var(--gold-l);
+  font-weight:900; font-size:calc(var(--fs) - 2px); letter-spacing:.01em;
+}
+h1,h2,h3,p{margin:0}
+.h2{font-size:1.72em; line-height:1.28; letter-spacing:-.03em; color:var(--green-d); font-weight:900}
+.lead{margin-top:10px; color:var(--sub); font-size:1em; line-height:1.65}
+.sec-title{margin:22px 0 8px; font-size:1.12em; color:var(--green-d); font-weight:900; display:flex; align-items:center; gap:8px}
+.sec-title::before{content:""; width:18px; height:3px; border-radius:2px; background:var(--gold)}
+.footnote{margin-top:14px; color:#6F7C72; font-size:calc(var(--fs) - 2px); line-height:1.55}
+
+/* ── 표지 ── */
+.cover-hero{position:relative; border-radius:var(--radius); overflow:hidden; background:#DCE6DA; box-shadow:0 10px 26px rgba(34,52,44,.14)}
+.cover-hero img{display:block; width:100%; height:clamp(170px, 30vh, 250px); object-fit:cover}
+.cover-hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,45,36,.06) 0%, rgba(20,45,36,.36) 100%)}
+.cover-cap{position:absolute; left:14px; bottom:12px; z-index:2; color:#FFFDF6; font-weight:800; font-size:calc(var(--fs) - 2px); text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.cover-title{
+  margin-top:16px; font-family:"Nanum Myeongjo","Noto Serif KR","Batang","Apple SD Gothic Neo",serif;
+  font-size:2.5em; line-height:1.24; letter-spacing:-.035em; color:var(--green-d); font-weight:800;
+}
+.cover-sub{margin-top:12px; color:var(--ink); font-size:1.06em; line-height:1.6; font-weight:600}
+.cover-sub b{color:var(--gold-d)}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.chip{padding:6px 13px; border-radius:999px; background:var(--paper); border:1px solid var(--line); color:var(--green-d); font-weight:800; font-size:calc(var(--fs) - 2px)}
+.chip.solid{background:var(--green); border-color:var(--green); color:#FFFDF6}
+.toc-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:22px 2px 8px}
+.toc-head b{font-size:1.12em; color:var(--green-d); font-weight:900}
+.toc-head span{font-size:calc(var(--fs) - 2px); color:var(--sub)}
+.toc{display:flex; flex-direction:column; gap:8px}
+.toc-item{
+  display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+  padding:11px 14px; border-radius:14px; border:1px solid var(--line); background:var(--paper);
+  color:var(--ink); cursor:pointer; box-shadow:0 2px 8px rgba(34,52,44,.05);
+}
+.toc-item:active{background:var(--sage-bg)}
+.toc-no{flex:0 0 auto; min-width:34px; height:34px; border-radius:10px; background:var(--sage-bg); color:var(--green-d); font-weight:900; font-size:calc(var(--fs) - 2px); display:flex; align-items:center; justify-content:center}
+.toc-t{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; line-height:1.35}
+.toc-t b{font-size:1em; font-weight:900; color:var(--green-d); letter-spacing:-.02em}
+.toc-t small{font-size:calc(var(--fs) - 2px); color:var(--sub); font-weight:600; margin-top:2px}
+.toc-ar{flex:0 0 auto; color:var(--gold-d); font-weight:900; font-size:1.05em}
+
+/* ── 비교 목록 ── */
+.tbl-wrap{border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--paper); box-shadow:0 4px 14px rgba(34,52,44,.05)}
+table{border-collapse:collapse; width:100%}
+.cmp-list{display:flex; flex-direction:column; gap:9px; margin-top:14px}
+.cmp-row{padding:13px 14px 12px; border-radius:15px; border:1px solid var(--line); background:var(--paper); box-shadow:0 3px 10px rgba(34,52,44,.045)}
+.cmp-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.c-no{flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:var(--gold-bg); border:1px solid var(--gold-l); color:var(--gold-d); font-weight:900; font-size:calc(var(--fs) - 2px); display:flex; align-items:center; justify-content:center}
+.cmp-top b{font-size:1.02em; color:var(--green-d); font-weight:900; letter-spacing:-.02em}
+.c-region{margin-left:auto; color:var(--sub); font-size:calc(var(--fs) - 2px); font-weight:700; white-space:nowrap}
+.cmp-desc{margin-top:5px; color:var(--ink); font-size:1em; line-height:1.5}
+.cmp-meta{display:flex; flex-wrap:wrap; gap:5px 14px; margin-top:7px; padding-top:7px; border-top:1px dashed var(--line); font-size:1em; color:var(--ink); font-weight:700}
+.cmp-meta em{font-style:normal; color:var(--gold-d); font-weight:800; margin-right:4px}
+.cmp-meta b{color:var(--green-d); font-weight:900}
+.move-list{display:flex; flex-direction:column; gap:9px; margin-top:10px}
+.move-row{padding:12px 14px; border-radius:15px; border:1px solid var(--line); background:var(--paper); box-shadow:0 3px 10px rgba(34,52,44,.045)}
+.mv-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.mv-top b{font-size:1.02em; color:var(--green-d); font-weight:900}
+.mv-top .fare{color:var(--gold-d); font-weight:900; font-size:calc(var(--fs) - 1px); white-space:nowrap}
+.mv-route{margin-top:3px; font-size:1em; line-height:1.5}
+.mv-meta{margin-top:5px; display:flex; flex-wrap:wrap; gap:5px 7px}
+.mv-meta span{padding:2px 9px; border-radius:999px; background:var(--sage-bg); border:1px solid var(--sage-line); color:var(--green); font-weight:800; font-size:calc(var(--fs) - 2px)}
+
+.card{margin-top:12px; padding:15px 16px; border-radius:16px; border:1px solid var(--line); background:var(--paper); box-shadow:0 3px 10px rgba(34,52,44,.045)}
+.card h3{font-size:1.05em; color:var(--green-d); font-weight:900; margin-bottom:6px}
+.card p + p{margin-top:8px}
+.card p{line-height:1.6}
+.card ul, .list{margin:0; padding:0; list-style:none}
+.list li{position:relative; padding-left:18px; margin-top:7px; line-height:1.6}
+.list li:first-child{margin-top:0}
+.list li::before{content:""; position:absolute; left:3px; top:.66em; width:6px; height:6px; border-radius:50%; background:var(--gold)}
+.list li b{color:var(--green-d); font-weight:900}
+.list li small{display:block; color:var(--sub); font-size:1em; line-height:1.55; margin-top:2px}
+.hl{background:linear-gradient(transparent 62%, var(--gold-l) 62%); font-weight:800; color:var(--ink)}
+
+/* ── 도시 페이지 ── */
+.hero{position:relative; border-radius:var(--radius); overflow:hidden; background:var(--sage-bg); box-shadow:0 8px 22px rgba(34,52,44,.13)}
+.hero img{display:block; width:100%; height:clamp(180px, 32vh, 270px); object-fit:cover}
+.hero .hero-no{
+  position:absolute; right:12px; top:12px; min-width:46px; height:46px; padding:0 10px; border-radius:14px;
+  background:rgba(255,253,246,.94); color:var(--green-d); font-weight:900; font-size:1.35em; line-height:46px; text-align:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.16);
+}
+.city-head{margin-top:14px}
+.city-title{font-size:1.95em; line-height:1.24; letter-spacing:-.035em; color:var(--green-d); font-weight:900}
+.tagline{margin-top:8px; color:var(--ink); font-size:1.02em; line-height:1.6; font-weight:600}
+.tags{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+.tag{padding:4px 11px; border-radius:999px; background:var(--sage-bg); border:1px solid var(--sage-line); color:var(--green); font-weight:800; font-size:calc(var(--fs) - 2px)}
+.sec{margin-top:14px; padding:15px 16px 15px; border-radius:16px; border:1px solid var(--line); background:var(--paper); box-shadow:0 3px 10px rgba(34,52,44,.045)}
+.sec h3{margin:0 0 8px; font-size:1.1em; font-weight:900; color:var(--green-d); display:flex; align-items:center; gap:8px; letter-spacing:-.02em}
+.sec h3 .ico{font-size:1.05em}
+.sec .sub{margin-top:11px; padding-top:11px; border-top:1px dashed var(--line)}
+.sec .label{display:inline-block; margin-bottom:3px; padding:2px 9px; border-radius:8px; background:var(--gold-bg); color:var(--gold-d); font-weight:900; font-size:calc(var(--fs) - 2px)}
+.sec p{line-height:1.62}
+.sec .hint{color:var(--sub); font-size:1em; line-height:1.58}
+.sec p + p{margin-top:7px}
+.sec .price-line{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; margin-top:4px}
+.sec .price-line b{font-size:1.22em; color:var(--green-d); font-weight:900}
+.sec .price-line small{color:var(--sub); font-size:calc(var(--fs) - 2px)}
+.tip{border-color:var(--gold-l); background:#F5F8EF; border-left:6px solid var(--gold)}
+.tip h3{color:var(--gold-d)}
+
+/* 일정 흐름 */
+.flow{display:flex; flex-direction:column; gap:8px; margin-top:4px}
+.flow-step{display:flex; gap:10px; align-items:flex-start; padding:9px 10px; border-radius:12px; background:var(--ivory); border:1px solid #EDE5D2}
+.flow-day{flex:0 0 auto; min-width:46px; padding:4px 0; text-align:center; border-radius:9px; background:var(--green); color:#FFFDF6; font-weight:900; font-size:calc(var(--fs) - 2px); line-height:1.3}
+.flow-step p{flex:1 1 auto; min-width:0; font-size:1em; line-height:1.55}
+
+/* 항공편 */
+.flight{display:flex; flex-direction:column; gap:6px}
+.flight-row{display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; padding:8px 10px; border-radius:12px; background:var(--sage-bg); border:1px solid var(--sage-line); font-weight:800; font-size:calc(var(--fs) - 1px); line-height:1.4}
+.flight-row .ap{color:var(--green-d)}
+.flight-row .ar{color:var(--gold-d); font-weight:900}
+.flight-row .tm{font-variant-numeric:tabular-nums}
+.flight-row .no{margin-left:auto; color:var(--sub); font-weight:700; font-size:calc(var(--fs) - 2px)}
+
+/* ── 객실 카드 ── */
+.room-grid{display:flex; flex-direction:column; gap:10px; margin-top:10px}
+.room{padding:13px 14px; border-radius:14px; border:1px solid var(--line); background:var(--paper)}
+.room.pick{border-color:var(--green); background:#F1F6F1; box-shadow:0 3px 10px rgba(44,86,71,.12)}
+.room .rm-h{display:flex; align-items:center; gap:8px; font-weight:900; color:var(--green-d); font-size:1em}
+.room .rm-h .badge{flex:0 0 auto; padding:2px 9px; border-radius:8px; background:var(--green); color:#FFFDF6; font-size:calc(var(--fs) - 2px); font-weight:900}
+.room p{margin-top:5px; font-size:1em; line-height:1.58}
+
+/* 준비물 체크 */
+.checklist{margin-top:4px; display:flex; flex-direction:column; gap:8px}
+.check{
+  position:relative;
+  display:flex; align-items:flex-start; gap:11px; padding:10px 12px; border-radius:13px;
+  border:1px solid var(--line); background:var(--paper); cursor:pointer; line-height:1.5; font-size:1em;
+  -webkit-user-select:none; user-select:none;
+}
+.check input{
+  position:absolute; left:12px; top:10px; margin:0; width:26px; height:26px; opacity:0; pointer-events:none;
+}
+.check .box{
+  flex:0 0 auto; width:26px; height:26px; margin-top:1px; border-radius:8px; border:2px solid var(--sage-line); background:#FFF;
+  display:flex; align-items:center; justify-content:center; color:transparent; font-weight:900; font-size:18px; line-height:1;
+}
+.check input:checked + .box{background:var(--green); border-color:var(--green); color:#FFFDF6}
+.check input:checked + .box::after{content:"✓"}
+.check input:checked ~ .ct{color:var(--sub); text-decoration:line-through; text-decoration-color:var(--gold-l)}
+.check input:focus-visible + .box{outline:3px solid var(--gold); outline-offset:2px}
+
+/* 예산표 */
+.budget{font-size:calc(var(--fs) - 2px); line-height:1.45}
+.budget th{background:var(--green); color:#FFFDF6; font-weight:800; font-size:calc(var(--fs) - 2px); padding:8px 4px; text-align:right}
+.budget th:first-child, .budget td:first-child{text-align:left}
+.budget td{padding:10px 4px; border-top:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums}
+.budget td:first-child{font-weight:900; color:var(--green-d)}
+.budget tr:first-child td{border-top:0}
+.budget td.total{font-weight:900; color:var(--green-d)}
+.budget tr.sum td{background:var(--gold-bg)}
+.budget th:first-child{padding-left:8px}
+.budget th:last-child, .budget td:last-child{padding-right:8px}
+
+/* 문의 */
+.contact{margin-top:16px; padding:22px 18px; border-radius:20px; background:var(--paper); border:1.5px solid var(--gold-l); box-shadow:0 8px 24px rgba(34,52,44,.09); text-align:center}
+.contact .brandmark{display:inline-block; padding:5px 14px; border-radius:10px; background:var(--green); color:#FFFDF6; font-weight:900; letter-spacing:-.01em}
+.contact .cta-label{margin-top:14px; font-weight:800; color:var(--green-d); font-size:1.02em; line-height:1.55}
+.cta{
+  display:flex; align-items:center; justify-content:center; gap:8px; margin-top:12px; min-height:58px; padding:12px 16px;
+  border-radius:16px; background:var(--green); color:#FFFDF6; text-decoration:none; font-weight:900; font-size:1.08em; letter-spacing:-.02em;
+  box-shadow:0 6px 16px rgba(44,86,71,.25);
+}
+.cta:active{filter:brightness(.94)}
+.cta small{display:block; font-weight:700; font-size:.76em; opacity:.9}
+.contact .url{margin-top:10px; color:var(--sub); font-size:calc(var(--fs) - 2px); word-break:break-all}
+.closing{margin-top:18px; text-align:center; color:var(--sub); font-size:calc(var(--fs) - 2px); line-height:1.65}
+.page-end{height:10px}
+
+/* 작은 화면 */
+@media (max-width: 359px){
+  .brand .b2{display:none}
+  .cover-title{font-size:2.15em}
+  }
+
+/* 모션 줄이기 */
+@media (prefers-reduced-motion: reduce){
+  .book{scroll-behavior:auto}
+  .more-badge{animation:none !important}
+  .progress i{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" aria-label="루비투어 일본 소도시 힐링여행">
+    <span class="b1">루비투어</span><span class="b2">일본 소도시 힐링여행</span>
+  </div>
+  <div class="fontctl" role="group" aria-label="글씨 크기">
+    <button type="button" id="btnFontA" aria-pressed="true" title="기본 글씨 크기">가</button>
+    <button type="button" id="btnFontPlus" aria-pressed="false" title="글씨 크게">가+</button>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<main class="book" id="book" aria-label="일본 소도시 힐링여행 책자">
+
+  <!-- ══════════ 1. 표지 + 차례 ══════════ -->
+  <section class="page" id="p1" aria-label="표지와 차례">
+    <div class="page-inner">
+      <div class="cover-hero">
+        <img src="assets/hero-cover.jpg" alt="저녁빛이 내려앉은 노천 온천 풍경" width="825" height="770" fetchpriority="high">
+        <span class="cover-cap">정원 · 차 · 온천 · 조용한 풍경</span>
+      </div>
+      <p class="kicker" style="margin-top:16px">일본 소도시 힐링여행 · 2박 3일</p>
+      <h1 class="cover-title" style="margin-top:4px">많이 보지 않고,<br>잘 쉬는 여행</h1>
+      <p class="cover-sub">다섯 도시 중 한 곳을 골라,<br><b>두 박 세 날</b>을 천천히 쉽니다.</p>
+      <div class="chips" aria-label="여행 요약">
+        <span class="chip">2박 3일</span>
+        <span class="chip">인천 직항</span>
+        <span class="chip">1인 48~102만 원</span>
+      </div>
+
+      <div class="toc-head"><b>차례</b><span>궁금한 곳을 누르면 바로 이동해요</span></div>
+      <nav class="toc" aria-label="차례와 바로가기">
+        <button type="button" class="toc-item" data-goto="1"><span class="toc-no">00</span><span class="toc-t"><b>한눈에 비교</b><small>다섯 도시를 한 표로</small></span><span class="toc-ar" aria-hidden="true">→</span></button>
+        <button type="button" class="toc-item" data-goto="2"><span class="toc-no">01</span><span class="toc-t"><b>마쓰야마 · 도고온천</b><small>3,000년 온천, 언덕 위 성</small></span><span class="toc-ar" aria-hidden="true">→</span></button>
+        <button type="button" class="toc-item" data-goto="3"><span class="toc-no">02</span><span class="toc-t"><b>우레시노 온천</b><small>차밭과 미인탕, 차 한 잔</small></span><span class="toc-ar" aria-hidden="true">→</span></button>
+        <button type="button" class="toc-item" data-goto="4"><span class="toc-no">03</span><span class="toc-t"><b>다카마쓰 · 리쓰린공원</b><small>일본 3대 정원, 말차, 우동</small></span><span class="toc-ar" aria-hidden="true">→</span></button>
+        <button type="button" class="toc-item" data-goto="5"><span class="toc-no">04</span><span class="toc-t"><b>오카야마 · 구라시키</b><small>직항, 운하 옛거리, 고라쿠엔</small></span><span class="toc-ar" aria-hidden="true">→</span></button>
+        <button type="button" class="toc-item" data-goto="6"><span class="toc-no">05</span><span class="toc-t"><b>마쓰에 · 아다치미술관</b><small>그림 같은 정원, 호수 노을</small></span><span class="toc-ar" aria-hidden="true">→</span></button>
+        <button type="button" class="toc-item" data-goto="7"><span class="toc-no">06</span><span class="toc-t"><b>일정 짜는 법 · 객실 조합</b><small>공항에서 숙소까지, 방 나누기</small></span><span class="toc-ar" aria-hidden="true">→</span></button>
+        <button type="button" class="toc-item" data-goto="8"><span class="toc-no">07</span><span class="toc-t"><b>예상 경비 · 준비물</b><small>참고 금액과 체크리스트</small></span><span class="toc-ar" aria-hidden="true">→</span></button>
+        <button type="button" class="toc-item" data-goto="9"><span class="toc-no">08</span><span class="toc-t"><b>문의</b><small>날짜와 인원을 알려 주세요</small></span><span class="toc-ar" aria-hidden="true">→</span></button>
+      </nav>
+      <p class="footnote">2027년 1월 2일 확인 기준 · 가격과 시간표는 예약 시점에 달라질 수 있어요.</p>
+      <div class="page-end"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 한눈에 비교 ══════════ -->
+  <section class="page" id="p2" aria-label="다섯 도시 한눈에 비교">
+    <div class="page-inner">
+      <p class="kicker">00 · 한눈에 비교</p>
+      <h2 class="h2">다섯 도시, 한눈에</h2>
+      <p class="lead">인천에서 직항으로 닿는 다섯 곳. 공항에서 숙소까지 환승 없이 가는 길을 고르고, 하루에 두 곳까지만 천천히 다녀오는 2박 3일입니다.</p>
+
+      <div class="cmp-list" role="list" aria-label="다섯 도시 비교표">
+        <div class="cmp-row" role="listitem">
+          <div class="cmp-top"><span class="c-no">1</span><b>마쓰야마 · 도고온천</b><span class="c-region">시코쿠 에히메</span></div>
+          <p class="cmp-desc">3,000년 온천 · 언덕 위 성 · 옛 상인 거리</p>
+          <div class="cmp-meta"><span><em>공항→숙소</em>리무진 약 40분</span><span><em>1인 예상</em><b>75~102만 원</b></span></div>
+        </div>
+        <div class="cmp-row" role="listitem">
+          <div class="cmp-top"><span class="c-no">2</span><b>우레시노 온천</b><span class="c-region">규슈 사가</span></div>
+          <p class="cmp-desc">차밭 · 미인탕 · 차 우리기 체험</p>
+          <div class="cmp-meta"><span><em>공항→숙소</em>고속버스 약 1시간 25분</span><span><em>1인 예상</em><b>65~101만 원</b></span></div>
+        </div>
+        <div class="cmp-row" role="listitem">
+          <div class="cmp-top"><span class="c-no">3</span><b>다카마쓰 · 리쓰린공원</b><span class="c-region">시코쿠 가가와</span></div>
+          <p class="cmp-desc">일본 3대 정원 · 말차 · 사누키 우동</p>
+          <div class="cmp-meta"><span><em>공항→숙소</em>리무진 약 34분</span><span><em>1인 예상</em><b>52~72만 원</b></span></div>
+        </div>
+        <div class="cmp-row" role="listitem">
+          <div class="cmp-top"><span class="c-no">4</span><b>오카야마 · 구라시키</b><span class="c-region">혼슈 오카야마</span></div>
+          <p class="cmp-desc">대한항공 직항 · 운하 옛거리 · 고라쿠엔</p>
+          <div class="cmp-meta"><span><em>공항→숙소</em>버스 약 30분</span><span><em>1인 예상</em><b>48~72만 원</b></span></div>
+        </div>
+        <div class="cmp-row" role="listitem">
+          <div class="cmp-top"><span class="c-no">5</span><b>마쓰에 · 아다치미술관</b><span class="c-region">혼슈 시마네</span></div>
+          <p class="cmp-desc">그림 같은 정원 · 국보의 성 · 호수 노을</p>
+          <div class="cmp-meta"><span><em>공항→숙소</em>버스 약 45분</span><span><em>1인 예상</em><b>54~82만 원</b></span></div>
+        </div>
+      </div>
+      <p class="footnote">1인 예상 = 항공 왕복 + 숙박 2박 + 현지 교통·입장료(식사 일부 별도) · 2027년 1월 2일 조회 기준 참고 금액이라 시즌·환율·객실에 따라 달라져요.</p>
+
+      <div class="card">
+        <h3>이런 여행이에요</h3>
+        <ul class="list">
+          <li>아침은 온천에 몸을 담그고, 낮에는 정원을 걷고, 오후에는 <b>차 한 잔</b>.</li>
+          <li>하루 일정은 <b>두 곳까지</b>. 나머지 시간은 자유롭게 쉬어요.</li>
+          <li>공항에서 숙소까지 <b>환승 없이</b> 닿는 길만 골랐어요.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>이런 분께 잘 맞아요</h3>
+        <ul class="list">
+          <li>사람 많은 단체 코스보다 <b>조용한 소도시</b>를 좋아하는 분</li>
+          <li>온천, 정원, 차를 <b>천천히</b> 즐기고 싶은 분</li>
+          <li>걷는 속도가 서로 달라도 괜찮은 일행</li>
+        </ul>
+      </div>
+      <p class="footnote">각 도시의 자세한 볼거리·할거리·숙소·이동은 다음 장부터 이어집니다.</p>
+      <div class="page-end"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 마쓰야마 · 도고온천 ══════════ -->
+  <section class="page city" id="p3" aria-label="1번 마쓰야마 도고온천">
+    <div class="page-inner">
+      <div class="hero">
+        <img src="assets/hero-matsuyama.jpg" alt="도고온천 본관의 목조 건물과 현판" width="825" height="1023" loading="lazy">
+        <span class="hero-no" aria-hidden="true">1</span>
+      </div>
+      <div class="city-head">
+        <p class="kicker">1 · 시코쿠 에히메현</p>
+        <h2 class="city-title">마쓰야마 · 도고온천</h2>
+        <p class="tagline">3,000년 역사로 전해지는 온천마을에서, 성과 옛 거리를 천천히.</p>
+        <div class="tags"><span class="tag">#도고온천</span><span class="tag">#마쓰야마성</span><span class="tag">#우치코</span></div>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">👀</span> 볼 수 있는 것</h3>
+        <ul class="list">
+          <li><b>도고온천 본관</b> — 3,000년의 온천으로 전해지는 목조 건물. 1층 입욕 700엔, 2층 좌석 1,300엔. 6:00~23:00(1층 기준). <small>1층은 60분 이용, 수건은 료칸에서 챙겨 가세요(대여 110엔).</small></li>
+          <li><b>마쓰야마성</b> — 해발 132m 언덕 위의 성. 천수각 520엔, 로프웨이·리프트 왕복 520엔. 로프웨이를 타면 천수까지 도보 약 10분. <small>12~1월 천수각은 16:30까지, 로프웨이는 17:00까지예요.</small></li>
+          <li><b>우치코 옛 상인 거리</b> — 밀랍으로 번성한 마을. JR 마쓰야마역에서 특급 약 25분, 역에서 옛 거리까지 도보 약 15분. <small>약 600m 옛 거리. 전통극장 우치코자는 보수 공사 중이라 분장실만 공개해요.</small></li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🍵</span> 할 수 있는 것</h3>
+        <ul class="list">
+          <li><b>도고온천 입욕</b> — 본관 '가미노유', 또는 '쓰바키노유'(500엔, 6:30~23:00). 료칸 대욕장·노천탕도 함께.</li>
+          <li><b>온천 거리 산책</b> — 상점가 '도고 하이카라도리'와 봇짱 시계 앞을 지나 본관까지.</li>
+          <li><b>우치코 반나절 산책</b> — 노란 회벽과 격자창이 이어지는 옛 거리. 가미하가 저택 어른 500엔.</li>
+          <li><b>차 한 잔</b> — 온천 뒤 쉬어 가는 찻집·카페에서 귤 디저트와 함께.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🏨</span> 머무는 곳 &amp; 이동</h3>
+        <div>
+          <span class="label">머무는 곳</span>
+          <p><b>도고온천 후나야(ふなや)</b> — 1627년 창업, 도고온천역·본관 도보 3분. 1,500평 정원 '영풍정', 히노키탕·미카게탕 2개 대욕장에 노천탕·사우나. 대욕장 5:30~23:00.</p>
+          <p class="hint">다른 선택 · 도후칸(道後館) — 대욕장·노천탕·사우나, 14:00~25:00. 유카타 차림으로 온천 거리 산책.</p>
+        </div>
+        <div class="sub">
+          <span class="label">이동</span>
+          <p>마쓰야마 공항 → 도고온천역 <b>리무진버스 약 40분</b> · 1,200엔(교통IC 1,180엔) · 환승 없음 · 예약 불필요.</p>
+          <p class="hint">도착편에 맞춰 운행해요. 도고온천역발 첫차 06:02, 막차 18:22.</p>
+        </div>
+        <div class="sub">
+          <span class="label">항공</span>
+          <div class="flight">
+            <div class="flight-row"><span class="ap">인천 13:05</span><span class="ar">→</span><span class="ap">마쓰야마 14:40</span><span class="no">제주항공 7C1703 · 매일</span></div>
+            <div class="flight-row"><span class="ap">마쓰야마 15:40</span><span class="ar">→</span><span class="ap">인천 17:35</span><span class="no">제주항공 7C1704 · 매일</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🗓</span> 2박 3일 일정 흐름</h3>
+        <div class="flow">
+          <div class="flow-step"><span class="flow-day">1일</span><p>14:40 도착 → 리무진버스 → 16:00경 도고온천 도착·체크인 → 온천·상점가 산책 → 저녁 본관 입욕</p></div>
+          <div class="flow-step"><span class="flow-day">2일</span><p>아침 온천 → 오전 마쓰야마성(로프웨이) 또는 우치코 → 오후 차 한 잔·온천</p></div>
+          <div class="flow-step"><span class="flow-day">3일</span><p>느긋한 아침 온천 → 12:40경 도고온천역 버스 → 13:40 공항 → 15:40 출국</p></div>
+        </div>
+      </div>
+
+      <div class="sec tip">
+        <h3><span class="ico" aria-hidden="true">💡</span> 편안한 한 줄 팁</h3>
+        <p>마쓰야마성은 로프웨이·리프트로 올라가면 계단을 크게 줄일 수 있어요. 천수각은 12~1월 16:30에 닫으니 오전에 다녀오세요. 도고온천 본관은 수건만 챙기면 1층 700엔 코스로 충분해요.</p>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">💰</span> 1인 예상 경비 <span style="font-weight:700; color:var(--sub); font-size:calc(var(--fs) - 2px)">참고용</span></h3>
+        <div class="price-line"><b>약 75~102만 원</b><small>항공 25~30 · 숙박 2박 42~60 · 현지 8~12 (만 원)</small></div>
+        <p class="hint">후나야 1박 2식 1인 25,300엔~ 기준(2027-01-02). 시즌·객실에 따라 달라져요.</p>
+      </div>
+      <p class="footnote">2027년 1월 2일 확인 기준 · 운영시간·요금·시간표는 변동될 수 있어 예약 전 다시 확인해요.</p>
+      <div class="page-end"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. 우레시노 온천 ══════════ -->
+  <section class="page city" id="p4" aria-label="2번 우레시노 온천">
+    <div class="page-inner">
+      <div class="hero">
+        <img src="assets/hero-ureshino.jpg" alt="초록 차밭과 산마을 풍경" width="825" height="1024" loading="lazy">
+        <span class="hero-no" aria-hidden="true">2</span>
+      </div>
+      <div class="city-head">
+        <p class="kicker">2 · 규슈 사가현</p>
+        <h2 class="city-title">우레시노 온천</h2>
+        <p class="tagline">차밭 사이로 김이 오르는 온천마을. 부드러운 '미인탕'과 우레시노 차로 쉬어요.</p>
+        <div class="tags"><span class="tag">#차밭</span><span class="tag">#미인탕</span><span class="tag">#차 우리기 체험</span></div>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">👀</span> 볼 수 있는 것</h3>
+        <ul class="list">
+          <li><b>우레시노 차밭</b> — 온천마을을 둘러싼 초록 차밭. 차오시루 찻집에서 차밭을 바라보며 차 한 잔.</li>
+          <li><b>우레시노 온천마을</b> — 골목 사이 족욕·공중욕장. 시볼트노유는 어른 450엔, 6:00~22:00(입장 21:30), 셋째 수요일 휴무.</li>
+          <li><b>아리타 도자기 마을</b> — 400년 역사의 도자기 고장. 차로 약 30분, JR은 다케오온센역 환승으로 1시간 안팎.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🍵</span> 할 수 있는 것</h3>
+        <ul class="list">
+          <li><b>온천 입욕</b> — 시볼트노유(450엔, 수건 없음) 또는 료칸 대욕장·노천탕에서 '미인탕'에 푹.</li>
+          <li><b>차 우리기 체험</b> — 우레시노 차 교류관 차오시루. 입장 무료, 차 우리기 약 30분 1,000엔 / 온천수 차 염색 약 60분 1,500엔. <small>9:00~17:00, 화요일 휴무(공휴일이면 다음 날), 12/29~1/3 휴관. 체험은 전날까지 예약·일본어 진행이라 통역 동반이 필요해요.</small></li>
+          <li><b>차 한 잔</b> — 차오시루 찻집과 료칸 라운지에서 우레시노 차.</li>
+          <li><b>유도후(温泉湯豆腐)</b> — 우레시노 명물. 온천수로 끓여 더 부드러워진 유도후를 맛보세요.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🏨</span> 머무는 곳 &amp; 이동</h3>
+        <div>
+          <span class="label">머무는 곳</span>
+          <p><b>호텔 사쿠라 우레시노(ホテル桜 嬉野)</b> — 10층 전망 대욕장 '차밭의 탕'(내탕·노천·항아리탕, 15:00~24:00 · 6:00~11:00). 1층 라운지 '오차노마'에서 우레시노 차와 유카타, 조식에 유도후(温泉湯豆腐). 우레시노온센역 차 5분·버스센터 도보 약 6분.</p>
+          <p class="hint">다른 선택 · 다이쇼야(大正屋) — 1925년 창업, 삼나무 정원과 폭포를 바라보는 대욕장 2곳.</p>
+        </div>
+        <div class="sub">
+          <span class="label">이동</span>
+          <p>후쿠오카 공항 국제선 터미널 → <b>고속버스 '규슈호'</b> → 우레시노 온천 버스센터 <b>약 1시간 25분</b> · 2,200엔 · 예약제(좌석 지정).</p>
+          <p class="hint">버스센터까지 들어가는 편은 하루 5편. 도착편과 맞는 시간을 예약할 때 확인하세요.</p>
+        </div>
+        <div class="sub">
+          <span class="label">항공</span>
+          <div class="flight">
+            <div class="flight-row"><span class="ap">인천 07:45</span><span class="ar">→</span><span class="ap">후쿠오카 09:15</span><span class="no">대한항공 KE787 · 매일</span></div>
+            <div class="flight-row"><span class="ap">후쿠오카 10:30</span><span class="ar">→</span><span class="ap">인천 12:00</span><span class="no">대한항공 KE788 · 매일</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🗓</span> 2박 3일 일정 흐름</h3>
+        <div class="flow">
+          <div class="flow-step"><span class="flow-day">1일</span><p>09:15 도착 → 규슈호 버스(예약) → 12:30경 우레시노 → 점심·차오시루 → 체크인·온천</p></div>
+          <div class="flow-step"><span class="flow-day">2일</span><p>아침 온천 → 차 우리기 체험 → 오후 아리타 도자기 마을(또는 다케오) → 저녁 온천</p></div>
+          <div class="flow-step"><span class="flow-day">3일</span><p>이른 아침 온천 → 07:00~07:30경 버스(예약·시각 확인) → 09:00 공항 → 10:30 출국</p></div>
+        </div>
+      </div>
+
+      <div class="sec tip">
+        <h3><span class="ico" aria-hidden="true">💡</span> 편안한 한 줄 팁</h3>
+        <p>차 체험은 전날까지 예약이고 일본어로 진행돼요. 체험이 부담되면 무료 전시실과 찻집만으로도 차밭 풍경을 즐길 수 있어요. 화요일은 차오시루 휴관, 셋째 수요일은 시볼트노유 휴무예요.</p>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">💰</span> 1인 예상 경비 <span style="font-weight:700; color:var(--sub); font-size:calc(var(--fs) - 2px)">참고용</span></h3>
+        <div class="price-line"><b>약 65~101만 원</b><small>항공 31~37 · 숙박 2박 27~54 · 현지 7~10 (만 원)</small></div>
+        <p class="hint">호텔 사쿠라 우레시노~다이쇼야 기준(2027-01-02). 시즌·객실에 따라 달라져요.</p>
+      </div>
+      <p class="footnote">2027년 1월 2일 확인 기준 · 운영시간·요금·시간표는 변동될 수 있어 예약 전 다시 확인해요.</p>
+      <div class="page-end"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 5. 다카마쓰 · 리쓰린공원 ══════════ -->
+  <section class="page city" id="p5" aria-label="3번 다카마쓰 리쓰린공원">
+    <div class="page-inner">
+      <div class="hero">
+        <img src="assets/hero-takamatsu.jpg" alt="연못과 아치다리, 소나무가 어우러진 정원" width="825" height="1023" loading="lazy">
+        <span class="hero-no" aria-hidden="true">3</span>
+      </div>
+      <div class="city-head">
+        <p class="kicker">3 · 시코쿠 가가와현</p>
+        <h2 class="city-title">다카마쓰 · 리쓰린공원</h2>
+        <p class="tagline">일본 3대 정원을 천천히 걷고, 연못 위 다실에서 말차 한 잔.</p>
+        <div class="tags"><span class="tag">#리쓰린공원</span><span class="tag">#말차</span><span class="tag">#사누키 우동</span></div>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">👀</span> 볼 수 있는 것</h3>
+        <ul class="list">
+          <li><b>리쓰린공원</b> — 특별명승, 일본 3대 정원. 어른 500엔. 12·1월 7:00~17:00, 연중무휴. 천천히 걸으면 약 1시간.</li>
+          <li><b>기쿠게쓰테이</b> — 공원 안 연못 위의 다실. 말차+과자 800엔, 센차 600엔. 9:00~16:30(접수 16:00).</li>
+          <li><b>고토히라</b> — '곤피라상'으로 불리는 신사. 참배길 785계단. 공항에서 직행버스 약 48분.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🍵</span> 할 수 있는 것</h3>
+        <ul class="list">
+          <li><b>정원 산책과 남호 와센</b> — 연못을 도는 배, 어른 850엔, 약 30분.</li>
+          <li><b>말차 체험</b> — 연못을 바라보며 기쿠게쓰테이에서 말차 한 그릇.</li>
+          <li><b>사누키 우동</b> — 쫄깃한 우동 한 그릇, 닭요리와 함께 점심.</li>
+          <li><b>고토히라 또는 쇼도시마</b> — 둘째 날 선택. 쇼도시마는 다카마쓰항→도노쇼항 페리 약 60분(편도 700엔), 올리브 공원 8:30~17:00.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🏨</span> 머무는 곳 &amp; 이동</h3>
+        <div>
+          <span class="label">머무는 곳</span>
+          <p><b>도미인 다카마쓰 추오코엔마에(天然温泉 玉藻の湯)</b> — 최상층 11층 천연온천 대욕장(내탕·노천, 15:00~다음 날 10:00). 공항 리무진 '현청거리 중앙공원 앞' 하차 도보 1분, 조식에 사누키 우동.</p>
+          <p class="hint">다른 선택 · 고토히라 온천 고토산카쿠(琴参閣) — JR 고토히라역 도보 5분, 2개 온천원·노천탕.</p>
+        </div>
+        <div class="sub">
+          <span class="label">이동</span>
+          <p>다카마쓰 공항 2번 승강장 → <b>리쓰린공원 앞 약 23분·1,000엔</b> / 가와라마치 약 30분·1,000엔 / 현청거리 중앙공원 앞 약 34분·1,300엔 / 다카마쓰역 약 45분·1,300엔.</p>
+          <p class="hint">고토히라 직행은 1번 승강장에서 약 48분·2,000엔.</p>
+        </div>
+        <div class="sub">
+          <span class="label">항공</span>
+          <div class="flight">
+            <div class="flight-row"><span class="ap">인천 14:10</span><span class="ar">→</span><span class="ap">다카마쓰 15:50</span><span class="no">진에어 LJ299 · 매일</span></div>
+            <div class="flight-row"><span class="ap">다카마쓰 16:50</span><span class="ar">→</span><span class="ap">인천 18:35</span><span class="no">진에어 LJ300 · 매일</span></div>
+          </div>
+          <p class="hint">오전 출발을 원하면 에어서울(인천 08:45→다카마쓰 10:30 / 다카마쓰 11:40→인천 13:20)도 매일 있어요.</p>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🗓</span> 2박 3일 일정 흐름</h3>
+        <div class="flow">
+          <div class="flow-step"><span class="flow-day">1일</span><p>15:50 도착 → 16:35경 리무진버스 → 17:10경 시내 호텔·체크인 → 저녁 우동 → 온천</p></div>
+          <div class="flow-step"><span class="flow-day">2일</span><p>아침 리쓰린공원 산책·기쿠게쓰테이 말차 → 점심 우동 → 오후 고토히라 또는 쇼도시마 → 저녁 온천</p></div>
+          <div class="flow-step"><span class="flow-day">3일</span><p>아침 온천·조식 → 14:30 이전 공항 도착 → 16:50 출국</p></div>
+        </div>
+      </div>
+
+      <div class="sec tip">
+        <h3><span class="ico" aria-hidden="true">💡</span> 편안한 한 줄 팁</h3>
+        <p>리쓰린은 아침 7시에 문을 열어요(12·1월). 기쿠게쓰테이 접수는 16:00에 끝나니, 입장하자마자 말차부터 드시면 마음이 편해요. 고토히라 785계단이 부담되면 아래 참배길과 대문까지만 걸어도 좋아요.</p>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">💰</span> 1인 예상 경비 <span style="font-weight:700; color:var(--sub); font-size:calc(var(--fs) - 2px)">참고용</span></h3>
+        <div class="price-line"><b>약 52~72만 원</b><small>항공 24~30 · 숙박 2박 20~30 · 현지 8~12 (만 원)</small></div>
+        <p class="hint">도미인 또는 고토히라 료칸 1박 2식 기준(2027-01-02). 시즌·객실에 따라 달라져요.</p>
+      </div>
+      <p class="footnote">2027년 1월 2일 확인 기준 · 운영시간·요금·시간표는 변동될 수 있어 예약 전 다시 확인해요.</p>
+      <div class="page-end"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 6. 오카야마 · 구라시키 ══════════ -->
+  <section class="page city" id="p6" aria-label="4번 오카야마 구라시키">
+    <div class="page-inner">
+      <div class="hero">
+        <img src="assets/hero-okayama.jpg" alt="흰 벽 집들이 늘어선 운하와 나룻배" width="825" height="1023" loading="lazy">
+        <span class="hero-no" aria-hidden="true">4</span>
+      </div>
+      <div class="city-head">
+        <p class="kicker">4 · 혼슈 오카야마현</p>
+        <h2 class="city-title">오카야마 · 구라시키</h2>
+        <p class="tagline">대한항공 직항으로 닿는, 흰 벽과 버드나무 운하의 옛거리.</p>
+        <div class="tags"><span class="tag">#구라시키</span><span class="tag">#고라쿠엔</span><span class="tag">#운하배</span></div>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">👀</span> 볼 수 있는 것</h3>
+        <ul class="list">
+          <li><b>구라시키 미관지구</b> — 흰 벽 창고와 버드나무, 돌다리가 이어지는 운하 옛거리. JR 구라시키역 도보 약 15분.</li>
+          <li><b>고라쿠엔</b> — 일본 3대 정원. 어른 500엔, 10/1~3/19 8:00~17:00(입장 16:45), 연중무휴.</li>
+          <li><b>오카야마성</b> — 검은 천수각 '우성'. 어른 500엔, 9:00~17:30(입장 17:00). 고라쿠엔+오카야마성 공통권 800엔.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🍵</span> 할 수 있는 것</h3>
+        <ul class="list">
+          <li><b>구라시키 운하배 '가와부네 나가시'</b> — 약 20분, 어른 1,000엔, 9:30~17:00, 30분 간격. <small>3~12월 둘째 월요일 휴무, 1~2월은 토·일·공휴일만 운항. 30일 전부터 웹 예약, 당일 표는 9:00부터 선착순이에요.</small></li>
+          <li><b>미관지구 산책·카페</b> — 오하라 미술관 앞 운하길을 따라 천천히.</li>
+          <li><b>정원과 성</b> — 고라쿠엔을 걷고 다리 하나 건너 오카야마성까지.</li>
+          <li><b>복숭아 디저트와 데미카츠동</b> — 오카야마는 복숭아의 고장, 구라시키는 소스 돈가스 덮밥이 명물.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🏨</span> 머무는 곳 &amp; 이동</h3>
+        <div>
+          <span class="label">머무는 곳</span>
+          <p><b>도미인 오카야마(天然温泉 吉備の湯)</b> — JR 오카야마역 동쪽 출구 도보 약 7분. 최상층 11층 천연온천 대욕장(내탕·노천·사우나, 15:00~다음 날 10:00), 조식에 오카야마 바라즈시. 2박 모두 여기에 묵고 낮에 구라시키로 다녀와요.</p>
+        </div>
+        <div class="sub">
+          <span class="label">이동</span>
+          <p>오카야마 공항 3번 승강장 → <b>구라시키역 북쪽 출구 논스톱 약 35분·1,400엔</b> / 오카야마역 서쪽 출구 약 30분·1,000엔.</p>
+          <p class="hint">공항발 구라시키 버스 주요 시각: 08:55 · 09:55 · 11:30 · 13:35 · 16:05 · 18:30 · 19:30. 10:45 도착이면 11:30 버스가 맞아요.</p>
+        </div>
+        <div class="sub">
+          <span class="label">항공</span>
+          <div class="flight">
+            <div class="flight-row"><span class="ap">인천 09:05</span><span class="ar">→</span><span class="ap">오카야마 10:45</span><span class="no">대한항공 KE2185 · 화·목·토</span></div>
+            <div class="flight-row"><span class="ap">인천 08:30</span><span class="ar">→</span><span class="ap">오카야마 10:10</span><span class="no">대한항공 KE2185 · 수</span></div>
+            <div class="flight-row"><span class="ap">오카야마 11:55</span><span class="ar">→</span><span class="ap">인천 13:40</span><span class="no">대한항공 KE2186 · 화·수·목·토</span></div>
+          </div>
+          <p class="hint">공항 게시 시간표는 2027-01-31까지 기준. 2월 이후는 사전 확인 권장.</p>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🗓</span> 2박 3일 일정 흐름</h3>
+        <div class="flow">
+          <div class="flow-step"><span class="flow-day">1일</span><p>10:45 도착 → 11:30 공항버스 → 12:05 구라시키역 → 점심·미관지구 산책·운하배 → 저녁 오카야마 이동·체크인</p></div>
+          <div class="flow-step"><span class="flow-day">2일</span><p>아침 온천 → 고라쿠엔 → 오카야마성 → 오후 자유 시간·온천</p></div>
+          <div class="flow-step"><span class="flow-day">3일</span><p>09:15 오카야마역 공항버스 → 10:00 공항 → 11:55 출국</p></div>
+        </div>
+      </div>
+
+      <div class="sec tip">
+        <h3><span class="ico" aria-hidden="true">💡</span> 편안한 한 줄 팁</h3>
+        <p>겨울(1~2월)에 구라시키 운하배를 타려면 주말·공휴일에 맞춰야 해요. 3월부터는 매일 운항(둘째 월요일 제외)이고, 표는 오전 9시부터 선착순이라 미관지구에 도착하면 먼저 표부터 잡아 두세요.</p>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">💰</span> 1인 예상 경비 <span style="font-weight:700; color:var(--sub); font-size:calc(var(--fs) - 2px)">참고용</span></h3>
+        <div class="price-line"><b>약 48~72만 원</b><small>항공 25~34 · 숙박 2박 15~26 · 현지 8~12 (만 원)</small></div>
+        <p class="hint">도미인 오카야마 조식 포함·2인 1실 기준(2027-01-02). 시즌·객실에 따라 달라져요.</p>
+      </div>
+      <p class="footnote">2027년 1월 2일 확인 기준 · 운영시간·요금·시간표는 변동될 수 있어 예약 전 다시 확인해요.</p>
+      <div class="page-end"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. 마쓰에 · 아다치미술관 ══════════ -->
+  <section class="page city" id="p7" aria-label="5번 마쓰에 아다치미술관">
+    <div class="page-inner">
+      <div class="hero">
+        <img src="assets/hero-matsue.jpg" alt="잘 다듬어진 나무와 흰 자갈이 있는 정원" width="825" height="1024" loading="lazy">
+        <span class="hero-no" aria-hidden="true">5</span>
+      </div>
+      <div class="city-head">
+        <p class="kicker">5 · 혼슈 시마네현</p>
+        <h2 class="city-title">마쓰에 · 아다치미술관</h2>
+        <p class="tagline">계절마다 그림이 되는 정원, 국보의 성, 신지호의 노을.</p>
+        <div class="tags"><span class="tag">#아다치미술관</span><span class="tag">#마쓰에성</span><span class="tag">#신지호 노을</span></div>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">👀</span> 볼 수 있는 것</h3>
+        <ul class="list">
+          <li><b>아다치미술관</b> — 창밖으로 펼쳐지는 '살아 있는 일본화' 정원. 어른 2,500엔, 10~3월 9:00~17:00, 연중무휴. 관람 약 2시간. <small>신관만 2027-03-10·11 등 휴관. 정원·본관은 볼 수 있어요.</small></li>
+          <li><b>마쓰에성</b> — 국보 천수각. 10~3월 8:30~17:00(입장 16:30), 어른 1,200엔.</li>
+          <li><b>신지호</b> — 해 질 녘 호수 위로 떠 있는 섬 '요메가시마'의 풍경.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🍵</span> 할 수 있는 것</h3>
+        <ul class="list">
+          <li><b>호리카와 유람선</b> — 해자를 도는 약 50분 코스. 1일 승선권 어른 2,000엔, 10~2월 9:00~16:00, 15~30분 간격. <small>겨울에는 이불을 덮은 '고타쓰배'로 운항해요.</small></li>
+          <li><b>신지호 산책</b> — 호텔 앞 수변 산책로에서 노을 보기.</li>
+          <li><b>이즈모 소바와 시지미 국</b> — 메밀국수 한 접시, 신지호 특산 재첩으로 끓인 국.</li>
+          <li><b>차 한 잔</b> — 일본 과자와 함께.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🏨</span> 머무는 곳 &amp; 이동</h3>
+        <div>
+          <span class="label">머무는 곳</span>
+          <p><b>호텔 이치바타(ホテル一畑)</b> — 松江しんじ湖温泉. 서관 6층 전망 대욕장에서 신지호 180도 파노라마, 오토로우류 사우나. 이치바타전철 '마쓰에 신지코 온센역' 도보 1분, JR 마쓰에역 택시 약 10분. 조·석식 뷔페.</p>
+          <p class="hint">다른 선택 · 나니와 잇스이(なにわ一水) — 전 23실 중 20실이 호수 전망 노천·전망욕탕. 같은 온천역.</p>
+        </div>
+        <div class="sub">
+          <span class="label">이동</span>
+          <p>요나고 공항 4번 승강장 → JR 마쓰에역 <b>약 45분·1,200엔</b> · 하루 6편(08:30 · 10:40 · 13:30 · 17:00 · 19:25 · 21:35) · 예약 불가·만석 주의.</p>
+          <p class="hint">14:50 국제선 도착에는 17:00 버스가 맞아요. 아다치미술관은 JR 마쓰에역 → 야스기역 약 25분 → 무료 셔틀 약 20분(하루 17회, 선착순).</p>
+        </div>
+        <div class="sub">
+          <span class="label">항공</span>
+          <div class="flight">
+            <div class="flight-row"><span class="ap">인천 13:20</span><span class="ar">→</span><span class="ap">요나고 14:50</span><span class="no">에어서울 RS471 · 매일(화·토 13:15)</span></div>
+            <div class="flight-row"><span class="ap">요나고 15:50</span><span class="ar">→</span><span class="ap">인천 17:40</span><span class="no">에어서울 RS472 · 매일</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">🗓</span> 2박 3일 일정 흐름</h3>
+        <div class="flow">
+          <div class="flow-step"><span class="flow-day">1일</span><p>14:50 도착 → 17:00 버스 → 17:45 마쓰에역 → 호텔 체크인 → 호수 노을·온천</p></div>
+          <div class="flow-step"><span class="flow-day">2일</span><p>아침 → JR 25분 + 셔틀 20분 → 아다치미술관(약 2시간) → 오후 마쓰에성·호리카와 유람선 → 저녁 온천</p></div>
+          <div class="flow-step"><span class="flow-day">3일</span><p>느긋한 아침 온천 → 12:20 마쓰에역 버스 → 13:05 공항 → 15:50 출국</p></div>
+        </div>
+      </div>
+
+      <div class="sec tip">
+        <h3><span class="ico" aria-hidden="true">💡</span> 편안한 한 줄 팁</h3>
+        <p>아다치미술관은 JR 야스기역에서 무료 셔틀버스로 20분이에요. 돌아오는 표는 미술관 입구 카운터에서 받고, 겨울에는 17:00에 닫으니 오전에 도착하세요. 요나고 공항 버스는 예약이 안 돼서 17:00 편을 기준으로 잡으면 돼요.</p>
+      </div>
+
+      <div class="sec">
+        <h3><span class="ico" aria-hidden="true">💰</span> 1인 예상 경비 <span style="font-weight:700; color:var(--sub); font-size:calc(var(--fs) - 2px)">참고용</span></h3>
+        <div class="price-line"><b>약 54~82만 원</b><small>항공 21~29 · 숙박 2박 23~40 · 현지 10~13 (만 원)</small></div>
+        <p class="hint">호텔 이치바타~다마쓰쿠리 료칸 기준(2027-01-02). 시즌·객실에 따라 달라져요.</p>
+      </div>
+      <p class="footnote">2027년 1월 2일 확인 기준 · 운영시간·요금·시간표는 변동될 수 있어 예약 전 다시 확인해요.</p>
+      <div class="page-end"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 8. 일정 짜는 법 · 객실 조합 ══════════ -->
+  <section class="page" id="p8" aria-label="일정 짜는 법과 객실 조합">
+    <div class="page-inner">
+      <p class="kicker">06 · 일정과 객실</p>
+      <h2 class="h2">일정 짜는 법 · 객실 조합</h2>
+      <p class="lead">다섯 도시 모두 '한 도시에 머물며, 하루는 천천히, 하루는 나들이' 구조예요. 이동을 줄이고 쉬는 시간을 늘리는 것이 이 여행의 규칙입니다.</p>
+
+      <h3 class="sec-title">공항에서 숙소까지 한눈에</h3>
+      <div class="move-list" role="list" aria-label="공항에서 숙소까지 이동 비교">
+        <div class="move-row" role="listitem">
+          <div class="mv-top"><b>마쓰야마</b><span class="fare">1,200엔</span></div>
+          <p class="mv-route">리무진버스 → 도고온천역</p>
+          <div class="mv-meta"><span>약 40분</span><span>환승 없음</span><span>예약 불필요</span></div>
+        </div>
+        <div class="move-row" role="listitem">
+          <div class="mv-top"><b>우레시노</b><span class="fare">2,200엔</span></div>
+          <p class="mv-route">고속버스 '규슈호' → 우레시노 온천 버스센터</p>
+          <div class="mv-meta"><span>약 1시간 25분</span><span>환승 없음</span><span>예약제</span></div>
+        </div>
+        <div class="move-row" role="listitem">
+          <div class="mv-top"><b>다카마쓰</b><span class="fare">1,000 / 1,300엔</span></div>
+          <p class="mv-route">리무진버스 → 리쓰린공원 앞 / 다카마쓰역</p>
+          <div class="mv-meta"><span>약 23분 / 45분</span><span>환승 없음</span></div>
+        </div>
+        <div class="move-row" role="listitem">
+          <div class="mv-top"><b>오카야마</b><span class="fare">1,400 / 1,000엔</span></div>
+          <p class="mv-route">공항버스 → 구라시키역 / 오카야마역</p>
+          <div class="mv-meta"><span>약 35분 / 30분</span><span>논스톱</span></div>
+        </div>
+        <div class="move-row" role="listitem">
+          <div class="mv-top"><b>마쓰에</b><span class="fare">1,200엔</span></div>
+          <p class="mv-route">공항버스 → JR 마쓰에역</p>
+          <div class="mv-meta"><span>약 45분</span><span>하루 6편</span><span>예약 불가</span></div>
+        </div>
+      </div>
+      <p class="footnote">성인 1인 편도 · 2027년 1월 2일 확인 기준(변동 가능) · 우레시노는 후쿠오카 공항 국제선 터미널 출발 기준.</p>
+
+      <h3 class="sec-title">객실 조합 — 싱글차지 줄이기</h3>
+      <p>일본 료칸과 호텔은 보통 '1실 2인' 기준으로 1인 요금을 안내해요. 인원이 홀수면 한 분에게 1인 요금(싱글차지)이 붙기 쉬워서, 5명이라면 아래 조합을 먼저 비교해 보세요.</p>
+      <div class="room-grid">
+        <div class="room pick">
+          <div class="rm-h"><span class="badge">A안 · 추천</span> 3인 1실 + 2인 1실</div>
+          <p>싱글차지 없이 가장 합리적이에요. 3인실은 1인당 요금이 2인실보다 조금 높아도, 싱글차지(보통 1.3~1.6배)보다 훨씬 저렴해요. 3인실은 <b>침대 3개</b> 또는 <b>침대 2개+이불 1개</b>인지 확인하세요.</p>
+        </div>
+        <div class="room">
+          <div class="rm-h"><span class="badge">B안</span> 2인 1실 × 2 + 트윈 1인 사용 1실</div>
+          <p>방이 넓고 편하지만 A안보다 10~25% 정도 비싸요. 혼자 쓰는 분이 트윈을 쓰면 싱글룸보다 여유로워요.</p>
+        </div>
+        <div class="room">
+          <div class="rm-h"><span class="badge">C안</span> 4인 1실 + 1인 1실, 또는 5인 1실</div>
+          <p>예약처에 3인·5인·연결 객실 가능 여부를 먼저 물어보고 견적을 비교해요. 5인 1실은 욕실 하나를 함께 써야 할 수 있어요.</p>
+        </div>
+      </div>
+
+      <h3 class="sec-title">예약 전에 확인할 것</h3>
+      <ul class="list">
+        <li><b>3인 1실·트윈 1인 사용</b> 가능 여부와 요금</li>
+        <li><b>같은 층·인접실·엘리베이터 가까운 저층 방</b> 요청</li>
+        <li><b>료칸 석식 시간</b>(보통 18:00~19:30)과 도착 편 맞추기</li>
+        <li><b>입욕세 150~250엔</b>, 마쓰에시 숙박세 200엔 등 현지 별도 요금</li>
+        <li><b>공항버스·고속버스 예약 여부</b>와 시간표</li>
+        <li><b>항공 시간표는 시즌마다 변경</b> — 예약 전 다시 확인</li>
+      </ul>
+
+      <div class="card" style="background:var(--sage-bg); border-color:var(--sage-line)">
+        <h3>편안함을 위한 다섯 가지</h3>
+        <ul class="list">
+          <li>공항에서 숙소까지 <b>환승은 한 번 이하</b></li>
+          <li><b>침대 방(트윈)</b>을 고를 수 있게</li>
+          <li><b>엘리베이터가 있고 저층</b>으로 요청</li>
+          <li>저녁은 <b>오후 7시 전후</b>로 여유 있게</li>
+          <li>하루 일정은 <b>두 곳까지</b></li>
+        </ul>
+      </div>
+      <p class="footnote">2027년 1월 2일 확인 기준 · 요금·시간표는 변동될 수 있어요.</p>
+      <div class="page-end"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 9. 예상 경비 · 준비물 ══════════ -->
+  <section class="page" id="p9" aria-label="예상 경비와 준비물 체크리스트">
+    <div class="page-inner">
+      <p class="kicker">07 · 경비와 준비물</p>
+      <h2 class="h2">예상 경비 · 준비물</h2>
+      <p class="lead">항공 최저가와 호텔 시세를 2027년 1월 2일 기준으로 조회해 계산한 참고 금액이에요. 실제 예약 금액은 날짜와 인원, 객실 등급에 따라 달라집니다.</p>
+
+      <div class="tbl-wrap" style="margin-top:14px">
+        <table class="budget" aria-label="도시별 1인 예상 경비">
+          <thead>
+            <tr><th scope="col">도시</th><th scope="col">항공<br>왕복</th><th scope="col">숙박<br>2박</th><th scope="col">현지<br>교통·입장</th><th scope="col">1인 합계</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>마쓰야마</td><td>25~30</td><td>42~60</td><td>8~12</td><td class="total">75~102</td></tr>
+            <tr><td>우레시노</td><td>31~37</td><td>27~54</td><td>7~10</td><td class="total">65~101</td></tr>
+            <tr><td>다카마쓰</td><td>24~30</td><td>20~30</td><td>8~12</td><td class="total">52~72</td></tr>
+            <tr><td>오카야마</td><td>25~34</td><td>15~26</td><td>8~12</td><td class="total">48~72</td></tr>
+            <tr><td>마쓰에</td><td>21~29</td><td>23~40</td><td>10~13</td><td class="total">54~82</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">단위: 만 원(1인) · 참고용 · 항공은 최저가~평균, 숙박은 1박 2식 또는 조식 포함 기준 · 현지 교통·입장료에는 식사 일부·쇼핑 별도 · 5명 총액은 1인 금액 × 5.</p>
+
+      <div class="card">
+        <h3>경비를 좌우하는 세 가지</h3>
+        <ul class="list">
+          <li><b>출발 날짜</b> — 연휴·주말·1월 초는 항공료가 오르는 경우가 많고, 비수기 평일이 대체로 저렴해요.</li>
+          <li><b>객실 등급</b> — 같은 료칸도 1박 2식·조식만·숙박만에 따라 차이가 커요.</li>
+          <li><b>현지 식사와 교통</b> — 점심은 우동·소바·시장, 이동은 공항버스와 JR 중심으로 잡으면 알뜰해요.</li>
+        </ul>
+      </div>
+
+      <h3 class="sec-title">떠나기 전 준비물 <span style="font-weight:700; color:var(--sub); font-size:calc(var(--fs) - 2px)">눌러서 체크</span></h3>
+      <div class="checklist">
+        <label class="check"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="ct">여권 (유효기간 6개월 이상)과 사본 한 장</span></label>
+        <label class="check"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="ct">엔화 현금 (버스·작은 가게용)과 신용카드</span></label>
+        <label class="check"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="ct">교통 IC 카드 또는 모바일 교통카드</span></label>
+        <label class="check"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="ct">걷기 편한 신발, 얇은 겉옷·목도리</span></label>
+        <label class="check"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="ct">수건 한 장 (공중온천·시볼트노유용)</span></label>
+        <label class="check"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="ct">처방약·상비약, 여분 안경</span></label>
+        <label class="check"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="ct">eSIM 또는 포켓 와이파이, 보조배터리</span></label>
+        <label class="check"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="ct">접이식 우산</span></label>
+        <label class="check"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="ct">여행자보험 가입 확인</span></label>
+        <label class="check"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="ct">항공·호텔 예약 확인서 캡처</span></label>
+      </div>
+      <p class="footnote">체크 표시는 이 화면에서만 보여요. 앱을 닫으면 초기화됩니다.</p>
+      <div class="page-end"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 10. 문의 ══════════ -->
+  <section class="page" id="p10" aria-label="문의">
+    <div class="page-inner">
+      <p class="kicker">08 · 문의</p>
+      <h2 class="h2">어느 도시에서<br>쉬고 싶으세요?</h2>
+      <p class="lead">날짜와 인원이 정해지면 실제 예약 금액으로 다시 계산해 드립니다. 어디가 좋을지 고민된다면 원하는 계절과 일정, 예산을 알려 주세요.</p>
+
+      <div class="contact">
+        <span class="brandmark">루비투어</span>
+        <p class="cta-label">카카오톡 채널로<br>편하게 문의하세요</p>
+        <a class="cta" href="https://pf.kakao.com/_xjxfExmX/chat" target="_blank" rel="noopener noreferrer">
+          <span>💬 카카오톡 1:1 상담 열기</span>
+        </a>
+        <p class="url">카카오톡 채널 · pf.kakao.com/_xjxfExmX</p>
+      </div>
+
+      <div class="card">
+        <h3>문의할 때 함께 알려 주세요</h3>
+        <ul class="list">
+          <li>가고 싶은 도시 (또는 고민 중인 도시 두 곳)</li>
+          <li>여행 날짜와 인원, 객실 조합 (3+2 / 2+2+1)</li>
+          <li>1인 예산과 원하는 식사 (1박 2식 / 조식만)</li>
+        </ul>
+      </div>
+
+      <p class="closing">이 책자는 공유용으로 만들었어요.<br>필요한 분께 편하게 보내 주세요.</p>
+      <p class="footnote" style="text-align:center">이 책자의 요금·시간표·운영 정보는 2027년 1월 2일 확인 기준이며, 예약 시점에 달라질 수 있습니다.</p>
+      <div class="page-end"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="scrollhint" id="scrollHint"><button type="button" class="more-badge" id="moreBadge" aria-label="아래로 내려 더 보기"><span class="ar" aria-hidden="true">▼</span> 아래로 내려 더 보기</button></div>
+
+<nav class="navbar" id="navbar" aria-label="페이지 넘기기">
+  <button type="button" class="navbtn prev" id="prevBtn">◀ 이전</button>
+  <div class="count" aria-live="polite"><span id="curNum">1</span> / <span id="totalNum">10</span></div>
+  <button type="button" class="navbtn next" id="nextBtn">다음 ▶</button>
+</nav>
+
+<script>
+(function(){
+  var book = document.getElementById('book');
+  var pages = Array.prototype.slice.call(book.querySelectorAll('.page'));
+  var total = pages.length;
+  var cur = 0;
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var curNum = document.getElementById('curNum');
+  var totalNum = document.getElementById('totalNum');
+  var bar = document.getElementById('progressBar');
+  var badge = document.getElementById('moreBadge');
+  var hint = document.getElementById('scrollHint');
+  var navbar = document.getElementById('navbar');
+  var root = document.documentElement;
+
+  totalNum.textContent = total;
+
+  function syncViewport(){
+    root.style.setProperty('--bottom', Math.max(62, navbar.offsetHeight) + 'px');
+    root.style.setProperty('--top', Math.max(50, document.querySelector('.topbar').offsetHeight) + 'px');
+  }
+  syncViewport();
+  window.addEventListener('resize', function(){ syncViewport(); updateMore(); });
+  window.addEventListener('orientationchange', function(){ setTimeout(function(){ syncViewport(); goTo(cur, false); }, 250); });
+
+  function pageWidth(){ return book.clientWidth || window.innerWidth; }
+
+  function setMeta(i){
+    cur = i;
+    curNum.textContent = i + 1;
+    bar.style.width = ((i + 1) / total * 100) + '%';
+    prevBtn.disabled = (i === 0);
+    nextBtn.disabled = (i === total - 1);
+    updateMore();
+  }
+
+  function goTo(i, smooth){
+    i = Math.max(0, Math.min(total - 1, i));
+    var x = i * pageWidth();
+    if (smooth === false) {
+      var old = book.style.scrollBehavior;
+      book.style.scrollBehavior = 'auto';
+      book.scrollLeft = x;
+      book.style.scrollBehavior = old || '';
+    } else {
+      book.scrollTo({ left: x, behavior: 'smooth' });
+    }
+  }
+
+  function updateMore(){
+    var p = pages[cur];
+    if (!p) return;
+    var remain = p.scrollHeight - p.scrollTop - p.clientHeight;
+    var show = remain > 28;
+    hint.classList.toggle('show', show);
+  }
+
+  /* 현재 페이지 추적 (스크롤 스냅 위치 기준) */
+  var raf = null;
+  book.addEventListener('scroll', function(){
+    if (book.scrollTop !== 0) book.scrollTop = 0;
+    if (raf) return;
+    raf = requestAnimationFrame(function(){
+      raf = null;
+      var i = Math.round(book.scrollLeft / pageWidth());
+      i = Math.max(0, Math.min(total - 1, i));
+      if (i !== cur) setMeta(i);
+      updateMore();
+    });
+  }, { passive: true });
+
+  pages.forEach(function(p){
+    p.addEventListener('scroll', function(){ if (pages[cur] === p) updateMore(); }, { passive: true });
+  });
+
+  prevBtn.addEventListener('click', function(){ goTo(cur - 1); });
+  nextBtn.addEventListener('click', function(){ goTo(cur + 1); });
+
+  /* 아래로 더 보기 배지: 누르면 한 화면쯤 아래로 */
+  badge.addEventListener('click', function(){
+    var p = pages[cur];
+    if (!p) return;
+    p.scrollBy({ top: Math.max(180, p.clientHeight * 0.78), behavior: 'smooth' });
+  });
+
+  /* 차례 탭 점프 */
+  document.querySelectorAll('[data-goto]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var i = parseInt(el.getAttribute('data-goto'), 10);
+      if (isNaN(i)) return;
+      goTo(i);
+      var target = pages[i];
+      if (target) {
+        var old = target.style.scrollBehavior;
+        target.style.scrollBehavior = 'auto';
+        target.scrollTop = 0;
+        target.style.scrollBehavior = old;
+      }
+    });
+  });
+
+  /* 글씨 크기 토글: 가 / 가+ */
+  var btnA = document.getElementById('btnFontA');
+  var btnP = document.getElementById('btnFontPlus');
+  function setFont(large){
+    root.style.setProperty('--fs', large ? '21px' : '18px');
+    btnA.setAttribute('aria-pressed', String(!large));
+    btnP.setAttribute('aria-pressed', String(large));
+    setTimeout(function(){ syncViewport(); goTo(cur, false); updateMore(); }, 30);
+  }
+  btnA.addEventListener('click', function(){ setFont(false); });
+  btnP.addEventListener('click', function(){ setFont(true); });
+
+  /* 키보드 좌우 (입력칸 안에서는 제외) */
+  document.addEventListener('keydown', function(e){
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(cur + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(cur - 1); }
+  });
+
+  /* 손가락 좌우 스와이프: 페이지 안은 세로 스크롤(touch-action: pan-y), 좌우는 페이지 넘김 */
+  var tStartX = null, tStartY = null, tStartT = 0;
+  book.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) { tStartX = null; return; }
+    tStartX = e.touches[0].clientX;
+    tStartY = e.touches[0].clientY;
+    tStartT = Date.now();
+  }, { passive: true });
+  book.addEventListener('touchend', function(e){
+    if (tStartX === null) return;
+    var t = e.changedTouches && e.changedTouches[0];
+    if (!t) { tStartX = null; return; }
+    var dx = t.clientX - tStartX;
+    var dy = t.clientY - tStartY;
+    var dt = Date.now() - tStartT;
+    tStartX = tStartY = null;
+    if (Math.abs(dx) < 46 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+    if (dt > 1200) return;
+    if (dx < 0) goTo(cur + 1); else goTo(cur - 1);
+  }, { passive: true });
+
+  /* 컴퓨터에서 마우스로 좌우로 끌어 넘기기 */
+  var dragX = null, dragY = null, dragMoved = false, dragging = false;
+  book.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest('button, a, input, label')) return;
+    dragX = e.clientX; dragY = e.clientY; dragMoved = false; dragging = true;
+  });
+  window.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    if (Math.abs(e.clientX - dragX) > 8) dragMoved = true;
+  });
+  window.addEventListener('pointerup', function(e){
+    if (!dragging) return;
+    dragging = false;
+    var dx = e.clientX - dragX;
+    var dy = e.clientY - dragY;
+    dragX = dragY = null;
+    if (!dragMoved) return;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0) goTo(cur + 1); else goTo(cur - 1);
+  });
+
+  /* 첫 로드 */
+  function init(){
+    syncViewport();
+    goTo(0, false);
+    setMeta(0);
+  }
+  init();
+  window.addEventListener('load', function(){ syncViewport(); goTo(cur, false); updateMore(); });
+})();
+</script>
+</body>
+</html>
